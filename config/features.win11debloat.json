@@ -1,0 +1,1809 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "name": "Raphire Win11Debloat",
+    "localPath": "Win11Debloat-master",
+    "upstream": "https://github.com/Raphire/Win11Debloat",
+    "importedAt": "2026-05-19T12:56:15.265Z"
+  },
+  "version": "1.0",
+  "categories": [
+    {
+      "Name": "Privacy & Suggested Content",
+      "Icon": "&#xE72E;"
+    },
+    {
+      "Name": "System",
+      "Icon": "&#xe770;"
+    },
+    {
+      "Name": "Start Menu & Search",
+      "Icon": "&#xe8fc;"
+    },
+    {
+      "Name": "AI",
+      "Icon": "&#xe794;"
+    },
+    {
+      "Name": "Windows Update",
+      "Icon": "&#xe895;"
+    },
+    {
+      "Name": "Taskbar",
+      "Icon": "&#xe75b;"
+    },
+    {
+      "Name": "Appearance",
+      "Icon": "&#xE771;"
+    },
+    {
+      "Name": "File Explorer",
+      "Icon": "&#xec50;"
+    },
+    {
+      "Name": "Gaming",
+      "Icon": "&#xE7FC;"
+    },
+    {
+      "Name": "Multi-tasking",
+      "Icon": "&#xE7C4;"
+    },
+    {
+      "Name": "Optional Windows Features",
+      "Icon": "&#xefda;"
+    },
+    {
+      "Name": "Other",
+      "Icon": "&#xE713;"
+    }
+  ],
+  "uiGroups": [
+    {
+      "GroupId": "SearchIcon",
+      "Label": "Taskbar search style",
+      "ToolTip": "This setting allows you to customize the appearance of the search box on the taskbar.",
+      "Category": "Taskbar",
+      "Priority": 2,
+      "Values": [
+        {
+          "Label": "Show search box (Default)",
+          "FeatureIds": [
+            "ShowSearchBoxTb"
+          ]
+        },
+        {
+          "Label": "Show search icon and label",
+          "FeatureIds": [
+            "ShowSearchLabelTb"
+          ]
+        },
+        {
+          "Label": "Show search icon only",
+          "FeatureIds": [
+            "ShowSearchIconTb"
+          ]
+        },
+        {
+          "Label": "Hide",
+          "FeatureIds": [
+            "HideSearchTb"
+          ]
+        }
+      ]
+    },
+    {
+      "GroupId": "MultiMon",
+      "Label": "Show taskbar apps on",
+      "ToolTip": "This setting allows you to choose where taskbar app buttons are shown when using multiple monitors.",
+      "Category": "Taskbar",
+      "Values": [
+        {
+          "Label": "All taskbars (Default)",
+          "FeatureIds": [
+            "MMTaskbarModeAll"
+          ]
+        },
+        {
+          "Label": "Main taskbar and taskbar where window is open",
+          "FeatureIds": [
+            "MMTaskbarModeMainActive"
+          ]
+        },
+        {
+          "Label": "Taskbar where window is open",
+          "FeatureIds": [
+            "MMTaskbarModeActive"
+          ]
+        }
+      ]
+    },
+    {
+      "GroupId": "CombineButtons",
+      "Label": "Combine taskbar buttons on the main display",
+      "ToolTip": "This setting allows you to choose how taskbar buttons are combined on the main display.",
+      "Category": "Taskbar",
+      "Values": [
+        {
+          "Label": "Always (Default)",
+          "FeatureIds": [
+            "CombineTaskbarAlways"
+          ]
+        },
+        {
+          "Label": "When taskbar is full",
+          "FeatureIds": [
+            "CombineTaskbarWhenFull"
+          ]
+        },
+        {
+          "Label": "Never",
+          "FeatureIds": [
+            "CombineTaskbarNever"
+          ]
+        }
+      ]
+    },
+    {
+      "GroupId": "CombineMMButtons",
+      "Label": "Combine taskbar buttons on secondary displays",
+      "ToolTip": "This setting allows you to choose how taskbar buttons are combined on secondary displays.",
+      "Category": "Taskbar",
+      "Values": [
+        {
+          "Label": "Always (Default)",
+          "FeatureIds": [
+            "CombineMMTaskbarAlways"
+          ]
+        },
+        {
+          "Label": "When taskbar is full",
+          "FeatureIds": [
+            "CombineMMTaskbarWhenFull"
+          ]
+        },
+        {
+          "Label": "Never",
+          "FeatureIds": [
+            "CombineMMTaskbarNever"
+          ]
+        }
+      ]
+    },
+    {
+      "GroupId": "ClearStart",
+      "Label": "Remove pinned apps from the start menu",
+      "ToolTip": "This setting allows you to quickly remove all pinned apps from the start menu.",
+      "Category": "Start Menu & Search",
+      "Values": [
+        {
+          "Label": "Remove for the selected user",
+          "FeatureIds": [
+            "ClearStart"
+          ]
+        },
+        {
+          "Label": "Remove for all users",
+          "FeatureIds": [
+            "ClearStartAllUsers"
+          ]
+        }
+      ]
+    },
+    {
+      "GroupId": "ExplorerLocation",
+      "Label": "Open File Explorer to",
+      "ToolTip": "This setting allows you to choose the default location that File Explorer opens to.",
+      "Category": "File Explorer",
+      "Priority": 1,
+      "Values": [
+        {
+          "Label": "Home (Default)",
+          "FeatureIds": [
+            "ExplorerToHome"
+          ]
+        },
+        {
+          "Label": "This PC",
+          "FeatureIds": [
+            "ExplorerToThisPC"
+          ]
+        },
+        {
+          "Label": "Downloads",
+          "FeatureIds": [
+            "ExplorerToDownloads"
+          ]
+        },
+        {
+          "Label": "OneDrive",
+          "FeatureIds": [
+            "ExplorerToOneDrive"
+          ]
+        }
+      ]
+    },
+    {
+      "GroupId": "DriveLetterPosition",
+      "Label": "Drive letter position",
+      "ToolTip": "This setting allows you to choose where drive letters are shown in File Explorer.",
+      "Category": "File Explorer",
+      "Priority": 20,
+      "Values": [
+        {
+          "Label": "Show drive letters after drive label (Default)",
+          "FeatureIds": [
+            "ShowDriveLettersLast"
+          ]
+        },
+        {
+          "Label": "Show drive letters before drive label",
+          "FeatureIds": [
+            "ShowDriveLettersFirst"
+          ]
+        },
+        {
+          "Label": "Show network drive letters before drive label",
+          "FeatureIds": [
+            "ShowNetworkDriveLettersFirst"
+          ]
+        },
+        {
+          "Label": "Hide all drive letters",
+          "FeatureIds": [
+            "HideDriveLetters"
+          ]
+        }
+      ]
+    },
+    {
+      "GroupId": "ShowTabsInAltTab",
+      "Label": "Show tabs from apps when snapping or pressing Alt+Tab",
+      "ToolTip": "This setting allows you to choose whether to show tabs from apps (such as Edge browser tabs) when snapping windows or pressing Alt+Tab.",
+      "Category": "Multi-tasking",
+      "Priority": 10,
+      "Values": [
+        {
+          "Label": "Don't show tabs",
+          "FeatureIds": [
+            "HideTabsInAltTab"
+          ]
+        },
+        {
+          "Label": "Show 3 most recent tabs (Default)",
+          "FeatureIds": [
+            "Show3TabsInAltTab"
+          ]
+        },
+        {
+          "Label": "Show 5 most recent tabs",
+          "FeatureIds": [
+            "Show5TabsInAltTab"
+          ]
+        },
+        {
+          "Label": "Show 20 most recent tabs",
+          "FeatureIds": [
+            "Show20TabsInAltTab"
+          ]
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "featureId": "RemoveApps",
+      "label": "Remove the apps specified with the 'Apps' parameter",
+      "tooltip": "",
+      "category": null,
+      "mappedCategory": "Win11Debloat",
+      "registryKey": null,
+      "registryUndoKey": null,
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": null
+    },
+    {
+      "featureId": "Apps",
+      "label": "The selection of apps to remove, specified as a comma separated list. Use 'Default' (or omit) to use the default apps list",
+      "tooltip": "",
+      "category": null,
+      "mappedCategory": "Win11Debloat",
+      "registryKey": null,
+      "registryUndoKey": null,
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": null
+    },
+    {
+      "featureId": "RemoveAppsCustom",
+      "label": "Remove custom selection of apps",
+      "tooltip": "",
+      "category": null,
+      "mappedCategory": "Win11Debloat",
+      "registryKey": null,
+      "registryUndoKey": null,
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": null
+    },
+    {
+      "featureId": "RemoveCommApps",
+      "label": "Remove the Mail, Calendar, and People apps",
+      "tooltip": "",
+      "category": null,
+      "mappedCategory": "Win11Debloat",
+      "registryKey": null,
+      "registryUndoKey": null,
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": null
+    },
+    {
+      "featureId": "RemoveW11Outlook",
+      "label": "Remove the new Outlook for Windows app",
+      "tooltip": "",
+      "category": null,
+      "mappedCategory": "Win11Debloat",
+      "registryKey": null,
+      "registryUndoKey": null,
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": null
+    },
+    {
+      "featureId": "RemoveGamingApps",
+      "label": "Remove the Xbox App and Xbox Gamebar",
+      "tooltip": "",
+      "category": null,
+      "mappedCategory": "Win11Debloat",
+      "registryKey": null,
+      "registryUndoKey": null,
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": null
+    },
+    {
+      "featureId": "RemoveHPApps",
+      "label": "Remove HP OEM applications",
+      "tooltip": "",
+      "category": null,
+      "mappedCategory": "Win11Debloat",
+      "registryKey": null,
+      "registryUndoKey": null,
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": null
+    },
+    {
+      "featureId": "CreateRestorePoint",
+      "label": "Create a system restore point",
+      "tooltip": "",
+      "category": null,
+      "mappedCategory": "Win11Debloat",
+      "registryKey": null,
+      "registryUndoKey": null,
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": true,
+      "applyText": null
+    },
+    {
+      "featureId": "DisableTelemetry",
+      "label": "Disable telemetry, tracking & targeted ads",
+      "tooltip": "This setting disables telemetry, diagnostic data collection, activity history, app-launch tracking, targeted ads and more. It limits the data that is sent to Microsoft about your device and usage.",
+      "category": "Privacy & Suggested Content",
+      "mappedCategory": "Privacy",
+      "registryKey": "Disable_Telemetry.reg",
+      "registryUndoKey": "Enable_Telemetry.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": true,
+      "applyText": "Disabling telemetry, diagnostic data, activity history, app-launch tracking and targeted ads..."
+    },
+    {
+      "featureId": "DisableSuggestions",
+      "label": "Disable tips, tricks & suggested content throughout Windows",
+      "tooltip": "This setting removes many annoying distractions from Windows. This includes things like notifications, reminders and sync provider ads. It also prevents automated installation of suggested apps.",
+      "category": "Privacy & Suggested Content",
+      "mappedCategory": "Privacy",
+      "registryKey": "Disable_Windows_Suggestions.reg",
+      "registryUndoKey": "Enable_Windows_Suggestions.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": true,
+      "applyText": "Disabling tips, tricks, suggestions and ads throughout Windows..."
+    },
+    {
+      "featureId": "DisableLocationServices",
+      "label": "Disable Windows location services & app location access",
+      "tooltip": "This will turn off Windows Location Services and deny apps access to your location. This feature uses policies, which will lock down certain settings.",
+      "category": "Privacy & Suggested Content",
+      "mappedCategory": "Privacy",
+      "registryKey": "Disable_Location_Services.reg",
+      "registryUndoKey": "Enable_Location_Services.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling Windows location services and app location access..."
+    },
+    {
+      "featureId": "DisableFindMyDevice",
+      "label": "Disable Find My Device location tracking",
+      "tooltip": "This will turn off the 'Find My Device' feature, which periodically sends your device's location to Microsoft. This feature uses policies, which will lock down certain settings.",
+      "category": "Privacy & Suggested Content",
+      "mappedCategory": "Privacy",
+      "registryKey": "Disable_Find_My_Device.reg",
+      "registryUndoKey": "Enable_Find_My_Device.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling Find My Device location tracking..."
+    },
+    {
+      "featureId": "DisableLockscreenTips",
+      "label": "Disable tips & tricks on the lock screen",
+      "tooltip": "This will turn off the tips, tricks and fun facts that appear on the lock screen.",
+      "category": "Privacy & Suggested Content",
+      "mappedCategory": "Privacy",
+      "registryKey": "Disable_Lockscreen_Tips.reg",
+      "registryUndoKey": "Enable_Lockscreen_Tips.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": true,
+      "applyText": "Disabling tips & tricks on the lock screen..."
+    },
+    {
+      "featureId": "DisableDesktopSpotlight",
+      "label": "Disable Windows Spotlight for desktop",
+      "tooltip": "This will turn off the 'Windows Spotlight' feature for the desktop background, which shows different background images and occasionally tips and fun facts on the desktop. This feature uses policies, which will lock down certain settings.",
+      "category": "Privacy & Suggested Content",
+      "mappedCategory": "Privacy",
+      "registryKey": "Disable_Desktop_Spotlight.reg",
+      "registryUndoKey": "Enable_Desktop_Spotlight.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling the 'Windows Spotlight' desktop background option..."
+    },
+    {
+      "featureId": "DisableEdgeAds",
+      "label": "Disable ads, suggestions and newsfeed in Edge",
+      "tooltip": "This will turn off various distractions from Microsoft Edge such as ads, suggestions and the MSN news feed. This feature uses policies, which will lock down certain settings.",
+      "category": "Privacy & Suggested Content",
+      "mappedCategory": "Privacy",
+      "registryKey": "Disable_Edge_Ads_And_Suggestions.reg",
+      "registryUndoKey": "Enable_Edge_Ads_And_Suggestions.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": true,
+      "applyText": "Disabling ads, suggestions and the MSN news feed in Microsoft Edge..."
+    },
+    {
+      "featureId": "DisableCopilot",
+      "label": "Disable Microsoft Copilot",
+      "tooltip": "This will disable and uninstall Microsoft Copilot, Windows' built-in AI assistant.",
+      "category": "AI",
+      "mappedCategory": "AI",
+      "registryKey": "Disable_Copilot.reg",
+      "registryUndoKey": "Enable_Copilot.reg",
+      "minBuild": 22621,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": true,
+      "applyText": "Disabling Microsoft Copilot..."
+    },
+    {
+      "featureId": "DisableRecall",
+      "label": "Disable Windows Recall",
+      "tooltip": "This will disable Windows Recall, an AI-powered feature that provides quick access to recently used files, apps and activities. This feature uses policies, which will lock down certain settings.",
+      "category": "AI",
+      "mappedCategory": "AI",
+      "registryKey": "Disable_AI_Recall.reg",
+      "registryUndoKey": "Enable_AI_Recall.reg",
+      "minBuild": 22621,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": true,
+      "applyText": "Disabling Windows Recall..."
+    },
+    {
+      "featureId": "DisableClickToDo",
+      "label": "Disable Click To Do, AI text & image analysis",
+      "tooltip": "This will disable Click To Do, which provides AI-powered text and image analysis features in Windows. This feature uses policies, which will lock down certain settings.",
+      "category": "AI",
+      "mappedCategory": "AI",
+      "registryKey": "Disable_Click_to_Do.reg",
+      "registryUndoKey": "Enable_Click_to_Do.reg",
+      "minBuild": 22621,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": true,
+      "applyText": "Disabling Click to Do..."
+    },
+    {
+      "featureId": "DisableAISvcAutoStart",
+      "label": "Prevent AI service from starting automatically",
+      "tooltip": "This will set the WSAIFabricSvc service to manual startup, preventing the service from starting automatically with Windows.",
+      "category": "AI",
+      "mappedCategory": "AI",
+      "registryKey": "Disable_AI_Service_Auto_Start.reg",
+      "registryUndoKey": "Enable_AI_Service_Auto_Start.reg",
+      "minBuild": 22621,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": true,
+      "applyText": "Preventing AI service from starting automatically..."
+    },
+    {
+      "featureId": "DisableDVR",
+      "label": "Disable Xbox game/screen recording",
+      "tooltip": "This will disable the Xbox game/screen recording features included with the Game Bar app. This feature uses policies, which will lock down certain settings.",
+      "category": "Gaming",
+      "mappedCategory": "Apps",
+      "registryKey": "Disable_DVR.reg",
+      "registryUndoKey": "Enable_DVR.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling Xbox game/screen recording..."
+    },
+    {
+      "featureId": "DisableGameBarIntegration",
+      "label": "Disable Game Bar integration",
+      "tooltip": "This will disable the Game Bar integration with games and controllers. This stops annoying ms-gamebar popups when launching games or connecting a controller.",
+      "category": "Gaming",
+      "mappedCategory": "Apps",
+      "registryKey": "Disable_Game_Bar_Integration.reg",
+      "registryUndoKey": "Enable_Game_Bar_Integration.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling Game Bar integration..."
+    },
+    {
+      "featureId": "ClearStart",
+      "label": "Remove all pinned apps from the start menu for this user only",
+      "tooltip": "",
+      "category": "Start Menu & Search",
+      "mappedCategory": "StartSearch",
+      "registryKey": null,
+      "registryUndoKey": null,
+      "minBuild": 22621,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": null
+    },
+    {
+      "featureId": "ClearStartAllUsers",
+      "label": "Remove all pinned apps from the start menu for all existing and new users",
+      "tooltip": "",
+      "category": "Start Menu & Search",
+      "mappedCategory": "StartSearch",
+      "registryKey": null,
+      "registryUndoKey": null,
+      "minBuild": 22621,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": null
+    },
+    {
+      "featureId": "ReplaceStart",
+      "label": "Replace the start menu layout for this user only with the provided template file",
+      "tooltip": "",
+      "category": null,
+      "mappedCategory": "Win11Debloat",
+      "registryKey": null,
+      "registryUndoKey": null,
+      "minBuild": 22621,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": null
+    },
+    {
+      "featureId": "ReplaceStartAllUsers",
+      "label": "Replace the start menu layout for all existing and new users with the provided template file",
+      "tooltip": "",
+      "category": null,
+      "mappedCategory": "Win11Debloat",
+      "registryKey": null,
+      "registryUndoKey": null,
+      "minBuild": 22621,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": null
+    },
+    {
+      "featureId": "DisableStartRecommended",
+      "label": "Hide recommended section in the start menu",
+      "tooltip": "This will hide the recommended section in the start menu, which shows recently added apps, recently opened files and app recommendations. This feature uses policies, which will lock down certain settings.",
+      "category": "Start Menu & Search",
+      "mappedCategory": "StartSearch",
+      "registryKey": "Disable_Start_Recommended.reg",
+      "registryUndoKey": "Enable_Start_Recommended.reg",
+      "minBuild": 22621,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling the start menu recommended section..."
+    },
+    {
+      "featureId": "DisableStartAllApps",
+      "label": "Hide 'All Apps' section in the start menu",
+      "tooltip": "This will hide the 'All Apps' section in the start menu, which shows all installed apps. WARNING: Hiding this section may make it harder to find installed apps on your system. This feature uses policies, which will lock down certain settings.",
+      "category": "Start Menu & Search",
+      "mappedCategory": "StartSearch",
+      "registryKey": "Disable_Start_All_Apps.reg",
+      "registryUndoKey": "Enable_Start_All_Apps.reg",
+      "minBuild": 26200,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling the 'All Apps' section in the start menu..."
+    },
+    {
+      "featureId": "DisableStartPhoneLink",
+      "label": "Disable Phone Link integration in the start menu",
+      "tooltip": "This will remove the Phone Link integration in the start menu when you have a mobile device linked to your PC.",
+      "category": "Start Menu & Search",
+      "mappedCategory": "StartSearch",
+      "registryKey": "Disable_Phone_Link_In_Start.reg",
+      "registryUndoKey": "Enable_Phone_Link_In_Start.reg",
+      "minBuild": 22621,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling the Phone Link mobile devices integration in the start menu..."
+    },
+    {
+      "featureId": "DisableBing",
+      "label": "Disable Bing web search & Copilot integration in search",
+      "tooltip": "This will turn off Bing web search results and Copilot integration in the Windows search experience. This feature uses policies, which will lock down certain settings.",
+      "category": "Start Menu & Search",
+      "mappedCategory": "StartSearch",
+      "registryKey": "Disable_Bing_Cortana_In_Search.reg",
+      "registryUndoKey": "Enable_Bing_Cortana_In_Search.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": true,
+      "applyText": "Disabling Bing web search & Copilot integration in Windows search..."
+    },
+    {
+      "featureId": "DisableStoreSearchSuggestions",
+      "label": "Disable Microsoft Store app suggestions in search",
+      "tooltip": "This will disable the Microsoft Store app suggestions in Windows search.",
+      "category": "Start Menu & Search",
+      "mappedCategory": "StartSearch",
+      "registryKey": null,
+      "registryUndoKey": null,
+      "minBuild": 22621,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": true,
+      "applyText": null
+    },
+    {
+      "featureId": "DisableSearchHighlights",
+      "label": "Disable Search Highlights in the taskbar search box",
+      "tooltip": "This will turn off Search Highlights, which shows dynamically curated branded content and trending topics in the Windows search box on the taskbar.",
+      "category": "Start Menu & Search",
+      "mappedCategory": "StartSearch",
+      "registryKey": "Disable_Search_Highlights.reg",
+      "registryUndoKey": "Enable_Search_Highlights.reg",
+      "minBuild": 22621,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling Search Highlights in the Windows search box..."
+    },
+    {
+      "featureId": "DisableSearchHistory",
+      "label": "Disable local Windows Search history",
+      "tooltip": "This setting disables local search history in Windows Search. This does not affect web search history or the search history saved in Microsoft Edge.",
+      "category": "Start Menu & Search",
+      "mappedCategory": "StartSearch",
+      "registryKey": "Disable_Search_History.reg",
+      "registryUndoKey": "Enable_Search_History.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling search history..."
+    },
+    {
+      "featureId": "DisableSettings365Ads",
+      "label": "Hide Microsoft 365 Copilot ads in Settings Home",
+      "tooltip": "This will turn off the Microsoft 365 Copilot ads that appear in the Settings Home page.",
+      "category": "Privacy & Suggested Content",
+      "mappedCategory": "Privacy",
+      "registryKey": "Disable_Settings_365_Ads.reg",
+      "registryUndoKey": "Enable_Settings_365_Ads.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling Microsoft 365 Copilot ads in Settings Home..."
+    },
+    {
+      "featureId": "DisableSettingsHome",
+      "label": "Hide Settings 'Home' page",
+      "tooltip": "Removes the 'Home' page from the Settings app.",
+      "category": "Other",
+      "mappedCategory": "System",
+      "registryKey": "Disable_Settings_Home.reg",
+      "registryUndoKey": "Enable_Settings_Home.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling the Settings Home page..."
+    },
+    {
+      "featureId": "DisableEdgeAI",
+      "label": "Disable AI features in Microsoft Edge",
+      "tooltip": "This will turn off AI features in Microsoft Edge, such as the AI-powered sidebar and Copilot features. This feature uses policies, which will lock down certain settings.",
+      "category": "AI",
+      "mappedCategory": "AI",
+      "registryKey": "Disable_Edge_AI_Features.reg",
+      "registryUndoKey": "Enable_Edge_AI_Features.reg",
+      "minBuild": 22621,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling AI features in Microsoft Edge..."
+    },
+    {
+      "featureId": "DisablePaintAI",
+      "label": "Disable AI features in Paint",
+      "tooltip": "This will turn off AI features in Paint, such as the AI-powered image generation and editing tools. This feature uses policies, which will lock down certain settings.",
+      "category": "AI",
+      "mappedCategory": "AI",
+      "registryKey": "Disable_Paint_AI_Features.reg",
+      "registryUndoKey": "Enable_Paint_AI_Features.reg",
+      "minBuild": 22621,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling AI features in Paint..."
+    },
+    {
+      "featureId": "DisableNotepadAI",
+      "label": "Disable AI features in Notepad",
+      "tooltip": "This will turn off AI features in Notepad, such as the AI-powered writing suggestions. This feature uses policies, which will lock down certain settings.",
+      "category": "AI",
+      "mappedCategory": "AI",
+      "registryKey": "Disable_Notepad_AI_Features.reg",
+      "registryUndoKey": "Enable_Notepad_AI_Features.reg",
+      "minBuild": 22621,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling AI features in Notepad..."
+    },
+    {
+      "featureId": "EnableDarkMode",
+      "label": "Enable dark theme for system and apps",
+      "tooltip": "This will set the app and system theme to dark mode.",
+      "category": "Appearance",
+      "mappedCategory": "Appearance",
+      "registryKey": "Enable_Dark_Mode.reg",
+      "registryUndoKey": "Enable_Light_Mode.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Enabling dark mode for system and apps..."
+    },
+    {
+      "featureId": "DisableDragTray",
+      "label": "Disable 'Drag Tray' for sharing & moving files",
+      "tooltip": "The Drag Tray is a new feature for sharing & moving files in Windows 11, it appears at the top of the screen when dragging files.",
+      "category": "System",
+      "mappedCategory": "System",
+      "registryKey": "Disable_Share_Drag_Tray.reg",
+      "registryUndoKey": "Enable_Share_Drag_Tray.reg",
+      "minBuild": 26200,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": true,
+      "applyText": "Disabling Drag Tray..."
+    },
+    {
+      "featureId": "RevertContextMenu",
+      "label": "Use classic Windows 10 context menu style",
+      "tooltip": "This will restore the classic Windows 10 style context menu, which is normally hidden behind the 'Show more options' entry in the new Windows 11 context menu.",
+      "category": "System",
+      "mappedCategory": "System",
+      "registryKey": "Disable_Show_More_Options_Context_Menu.reg",
+      "registryUndoKey": "Enable_W11_Style_Context_Menu.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Restoring the classic Windows 10 style context menu..."
+    },
+    {
+      "featureId": "DisableMouseAcceleration",
+      "label": "Disable Enhance Pointer Precision (mouse acceleration)",
+      "tooltip": "This will disable mouse acceleration which is enabled by default in Windows. This makes mouse movement more consistent and predictable.",
+      "category": "System",
+      "mappedCategory": "System",
+      "registryKey": "Disable_Enhance_Pointer_Precision.reg",
+      "registryUndoKey": "Enable_Enhance_Pointer_Precision.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": true,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Turning off Enhanced Pointer Precision..."
+    },
+    {
+      "featureId": "DisableStickyKeys",
+      "label": "Disable Sticky Keys keyboard shortcut (5x shift)",
+      "tooltip": "This will prevent the Sticky Keys dialog from appearing when you press the Shift key 5 times in a row.",
+      "category": "System",
+      "mappedCategory": "System",
+      "registryKey": "Disable_Sticky_Keys_Shortcut.reg",
+      "registryUndoKey": "Enable_Sticky_Keys_Shortcut.reg",
+      "minBuild": 26100,
+      "maxBuild": null,
+      "requiresReboot": true,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling the Sticky Keys keyboard shortcut..."
+    },
+    {
+      "featureId": "DisableWindowSnapping",
+      "label": "Disable window snapping",
+      "tooltip": "This will turn off the ability to snap windows to the sides or corners of the screen.",
+      "category": "Multi-tasking",
+      "mappedCategory": "Multitasking",
+      "registryKey": "Disable_Window_Snapping.reg",
+      "registryUndoKey": "Enable_Window_Snapping.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": 1,
+      "defaultSelected": false,
+      "applyText": "Disabling window snapping..."
+    },
+    {
+      "featureId": "DisableSnapAssist",
+      "label": "Disable showing app suggestions when snapping windows",
+      "tooltip": "This will turn off app suggestions when you snap windows to the sides or corners of the screen.",
+      "category": "Multi-tasking",
+      "mappedCategory": "Multitasking",
+      "registryKey": "Disable_Snap_Assist.reg",
+      "registryUndoKey": "Enable_Snap_Assist.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": 2,
+      "defaultSelected": false,
+      "applyText": "Disabling the Snap Assist suggestions..."
+    },
+    {
+      "featureId": "DisableSnapLayouts",
+      "label": "Hide snap layout flyout at top of screen and on maximize button",
+      "tooltip": "This will turn off the snap layout flyout that appears when you hover over the maximize button or drag windows to the top of the screen.",
+      "category": "Multi-tasking",
+      "mappedCategory": "Multitasking",
+      "registryKey": "Disable_Snap_Layouts.reg",
+      "registryUndoKey": "Enable_Snap_Layouts.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": 3,
+      "defaultSelected": false,
+      "applyText": "Hiding snap layouts when dragging windows to top of the screen and on maximize button..."
+    },
+    {
+      "featureId": "HideTabsInAltTab",
+      "label": "Hide tabs from apps when snapping or pressing Alt+Tab",
+      "tooltip": "",
+      "category": "Multi-tasking",
+      "mappedCategory": "Multitasking",
+      "registryKey": "Hide_Tabs_In_Alt_Tab.reg",
+      "registryUndoKey": null,
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disable showing tabs from apps when snapping or pressing Alt+Tab..."
+    },
+    {
+      "featureId": "Show3TabsInAltTab",
+      "label": "Show 3 tabs from apps when snapping or pressing Alt+Tab",
+      "tooltip": "",
+      "category": "Multi-tasking",
+      "mappedCategory": "Multitasking",
+      "registryKey": "Show_3_Tabs_In_Alt_Tab.reg",
+      "registryUndoKey": null,
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Enable showing 3 tabs from apps when snapping or pressing Alt+Tab..."
+    },
+    {
+      "featureId": "Show5TabsInAltTab",
+      "label": "Show 5 tabs from apps when snapping or pressing Alt+Tab",
+      "tooltip": "",
+      "category": "Multi-tasking",
+      "mappedCategory": "Multitasking",
+      "registryKey": "Show_5_Tabs_In_Alt_Tab.reg",
+      "registryUndoKey": null,
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Enable showing 5 tabs from apps when snapping or pressing Alt+Tab..."
+    },
+    {
+      "featureId": "Show20TabsInAltTab",
+      "label": "Show 20 tabs from apps when snapping or pressing Alt+Tab",
+      "tooltip": "",
+      "category": "Multi-tasking",
+      "mappedCategory": "Multitasking",
+      "registryKey": "Show_20_Tabs_In_Alt_Tab.reg",
+      "registryUndoKey": null,
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Enable showing 20 tabs from apps when snapping or pressing Alt+Tab..."
+    },
+    {
+      "featureId": "TaskbarAlignLeft",
+      "label": "Align taskbar to the left",
+      "tooltip": "By default, Windows 11 has the taskbar buttons centered. Enabling this setting will move the taskbar buttons to the left, similar to previous versions of Windows.",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "Align_Taskbar_Left.reg",
+      "registryUndoKey": "Align_Taskbar_Center.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": 1,
+      "defaultSelected": false,
+      "applyText": "Aligning taskbar buttons to the left..."
+    },
+    {
+      "featureId": "HideSearchTb",
+      "label": "Hide search icon from the taskbar",
+      "tooltip": "",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "Hide_Search_Taskbar.reg",
+      "registryUndoKey": "Show_Search_Box.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Hiding the search icon from the taskbar..."
+    },
+    {
+      "featureId": "ShowSearchIconTb",
+      "label": "Show search icon on the taskbar",
+      "tooltip": "",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "Show_Search_Icon.reg",
+      "registryUndoKey": "Show_Search_Box.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Changing taskbar search to icon only..."
+    },
+    {
+      "featureId": "ShowSearchLabelTb",
+      "label": "Show search icon with label on the taskbar",
+      "tooltip": "",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "Show_Search_Icon_And_Label.reg",
+      "registryUndoKey": "Show_Search_Box.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Changing taskbar search to icon with label..."
+    },
+    {
+      "featureId": "ShowSearchBoxTb",
+      "label": "Show search box on the taskbar",
+      "tooltip": "",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "Show_Search_Box.reg",
+      "registryUndoKey": null,
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Changing taskbar search to search box..."
+    },
+    {
+      "featureId": "HideTaskview",
+      "label": "Hide 'Task view' button on the taskbar",
+      "tooltip": "This will disable the 'Task view' button on the taskbar, which allows you to see all your open windows and virtual desktops.",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "Hide_Taskview_Taskbar.reg",
+      "registryUndoKey": "Show_Taskview_Taskbar.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": 3,
+      "defaultSelected": false,
+      "applyText": "Hiding the taskview button from the taskbar..."
+    },
+    {
+      "featureId": "DisableWidgets",
+      "label": "Disable widgets on the taskbar & lock screen",
+      "tooltip": "This will disable the widgets features in Windows, including the widgets button on the taskbar and the widgets that can appear on the lock screen. This feature uses policies, which will lock down certain settings.",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "Disable_Widgets_Service.reg",
+      "registryUndoKey": "Enable_Widgets_Service.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": 4,
+      "defaultSelected": true,
+      "applyText": "Disabling widgets on the taskbar & lock screen..."
+    },
+    {
+      "featureId": "HideChat",
+      "label": "Hide Chat (meet now) icon on the taskbar",
+      "tooltip": "This will disable the Chat (meet now) icon on the taskbar.",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "Disable_Chat_Taskbar.reg",
+      "registryUndoKey": "Enable_Chat_Taskbar.reg",
+      "minBuild": null,
+      "maxBuild": 22621,
+      "requiresReboot": false,
+      "priority": 5,
+      "defaultSelected": true,
+      "applyText": "Hiding the chat icon from the taskbar..."
+    },
+    {
+      "featureId": "DisableStorageSense",
+      "label": "Disable Storage Sense automatic disk cleanup",
+      "tooltip": "This will disable Storage Sense, which automatically frees up disk space by deleting temporary files, emptying the recycle bin and cleaning up files in the Downloads folder.",
+      "category": "System",
+      "mappedCategory": "System",
+      "registryKey": "Disable_Storage_Sense.reg",
+      "registryUndoKey": "Enable_Storage_Sense.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling Storage Sense automatic disk cleanup..."
+    },
+    {
+      "featureId": "DisableFastStartup",
+      "label": "Disable fast start-up",
+      "tooltip": "Fast Start-up helps your PC start faster after shutdown by saving a system image to disk. Disabling Fast Start-up can help with certain issues, but may result in slightly longer boot times.",
+      "category": "System",
+      "mappedCategory": "System",
+      "registryKey": "Disable_Fast_Startup.reg",
+      "registryUndoKey": "Enable_Fast_Startup.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling Fast Start-up..."
+    },
+    {
+      "featureId": "DisableBitlockerAutoEncryption",
+      "label": "Disable BitLocker automatic device encryption",
+      "tooltip": "For devices that support it, Windows 11 automatically enables BitLocker device encryption. Disabling this will turn off automatic encryption of the device, but you can still manually enable BitLocker encryption if desired. Drives that are already encrypted with BitLocker will remain encrypted when this setting is applied.",
+      "category": "System",
+      "mappedCategory": "System",
+      "registryKey": "Disable_Bitlocker_Auto_Encryption.reg",
+      "registryUndoKey": "Enable_Bitlocker_Auto_Encryption.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling BitLocker automatic device encryption..."
+    },
+    {
+      "featureId": "DisableModernStandbyNetworking",
+      "label": "Disable Modern Standby network connectivity",
+      "tooltip": "By default, devices that support Modern Standby maintain network connectivity while in sleep mode. Disabling network connectivity during Modern Standby can help save battery life.",
+      "category": "System",
+      "mappedCategory": "System",
+      "registryKey": "Disable_Modern_Standby_Networking.reg",
+      "registryUndoKey": "Enable_Modern_Standby_Networking.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": true,
+      "applyText": "Disabling network connectivity during Modern Standby..."
+    },
+    {
+      "featureId": "EnableEndTask",
+      "label": "Show 'End Task' option in taskbar context menu",
+      "tooltip": "When enabled, adds an 'End Task' option to the right-click context menu for apps in the taskbar, allowing you to quickly force close apps.",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "Enable_End_Task.reg",
+      "registryUndoKey": "Disable_End_Task.reg",
+      "minBuild": 22631,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": 6,
+      "defaultSelected": false,
+      "applyText": "Enabling the 'End Task' option in the taskbar right click menu..."
+    },
+    {
+      "featureId": "EnableLastActiveClick",
+      "label": "Enable 'Last Active Click' behavior for taskbar apps",
+      "tooltip": "When enabled, clicking on an app in the taskbar will switch to the last active window of that app, instead of only showing the thumbnail preview.",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "Enable_Last_Active_Click.reg",
+      "registryUndoKey": "Disable_Last_Active_Click.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": 7,
+      "defaultSelected": false,
+      "applyText": "Enabling the 'Last Active Click' behavior in the taskbar app area..."
+    },
+    {
+      "featureId": "CombineTaskbarAlways",
+      "label": "Always combine taskbar buttons and hide labels for the main display",
+      "tooltip": "",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "Combine_Taskbar_Always.reg",
+      "registryUndoKey": null,
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Setting the taskbar on the main display to always combine buttons and hide labels..."
+    },
+    {
+      "featureId": "CombineMMTaskbarAlways",
+      "label": "Always combine taskbar buttons and hide labels for secondary displays",
+      "tooltip": "",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "Combine_MMTaskbar_Always.reg",
+      "registryUndoKey": null,
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Setting the taskbar on secondary displays to always combine buttons and hide labels..."
+    },
+    {
+      "featureId": "CombineTaskbarWhenFull",
+      "label": "Combine taskbar buttons and hide labels when taskbar is full for the main display",
+      "tooltip": "",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "Combine_Taskbar_When_Full.reg",
+      "registryUndoKey": "Combine_Taskbar_Always.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Setting the taskbar on the main display to only combine buttons and hide labels when the taskbar is full..."
+    },
+    {
+      "featureId": "CombineMMTaskbarWhenFull",
+      "label": "Combine taskbar buttons and hide labels when taskbar is full for secondary displays",
+      "tooltip": "",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "Combine_MMTaskbar_When_Full.reg",
+      "registryUndoKey": "Combine_MMTaskbar_Always.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Setting the taskbar on secondary displays to only combine buttons and hide labels when the taskbar is full..."
+    },
+    {
+      "featureId": "CombineTaskbarNever",
+      "label": "Never combine taskbar buttons and show labels for the main display",
+      "tooltip": "",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "Combine_Taskbar_Never.reg",
+      "registryUndoKey": "Combine_Taskbar_Always.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Setting the taskbar on the main display to never combine buttons or hide labels..."
+    },
+    {
+      "featureId": "CombineMMTaskbarNever",
+      "label": "Never combine taskbar buttons and show labels for secondary displays",
+      "tooltip": "",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "Combine_MMTaskbar_Never.reg",
+      "registryUndoKey": "Combine_MMTaskbar_Always.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Setting the taskbar on secondary displays to never combine buttons or hide labels..."
+    },
+    {
+      "featureId": "MMTaskbarModeAll",
+      "label": "Show app icons on all taskbars",
+      "tooltip": "",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "MMTaskbarMode_All.reg",
+      "registryUndoKey": null,
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Setting the taskbar to show app icons on all taskbars..."
+    },
+    {
+      "featureId": "MMTaskbarModeMainActive",
+      "label": "Show app icons on main taskbar and on taskbar where the windows is open",
+      "tooltip": "",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "MMTaskbarMode_Main_Active.reg",
+      "registryUndoKey": "MMTaskbarMode_All.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Setting the taskbar to show app icons on main taskbar and on taskbar where the windows is open..."
+    },
+    {
+      "featureId": "MMTaskbarModeActive",
+      "label": "Show app icons only on taskbar where the window is open",
+      "tooltip": "",
+      "category": "Taskbar",
+      "mappedCategory": "Taskbar",
+      "registryKey": "MMTaskbarMode_Active.reg",
+      "registryUndoKey": "MMTaskbarMode_All.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Setting the taskbar to only show app icons on the taskbar where the window is open..."
+    },
+    {
+      "featureId": "ExplorerToHome",
+      "label": "Change the default location that File Explorer opens to 'Home'",
+      "tooltip": "",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Launch_File_Explorer_To_Home.reg",
+      "registryUndoKey": null,
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Changing the default location that File Explorer opens to, to 'Home'..."
+    },
+    {
+      "featureId": "ExplorerToThisPC",
+      "label": "Change the default location that File Explorer opens to 'This PC'",
+      "tooltip": "",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Launch_File_Explorer_To_This_PC.reg",
+      "registryUndoKey": "Launch_File_Explorer_To_Home.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Changing the default location that File Explorer opens to, to 'This PC'..."
+    },
+    {
+      "featureId": "ExplorerToDownloads",
+      "label": "Change the default location that File Explorer opens to 'Downloads'",
+      "tooltip": "",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Launch_File_Explorer_To_Downloads.reg",
+      "registryUndoKey": "Launch_File_Explorer_To_Home.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Changing the default location that File Explorer opens to, to 'Downloads'..."
+    },
+    {
+      "featureId": "ExplorerToOneDrive",
+      "label": "Change the default location that File Explorer opens to 'OneDrive'",
+      "tooltip": "",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Launch_File_Explorer_To_OneDrive.reg",
+      "registryUndoKey": "Launch_File_Explorer_To_Home.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Changing the default location that File Explorer opens to, to 'OneDrive'..."
+    },
+    {
+      "featureId": "ShowKnownFileExt",
+      "label": "Show file extensions for known file types",
+      "tooltip": "This will show file extensions for known file types. By default, Windows hides file extensions for known file types which can lead to confusion and security risks.",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Show_Extensions_For_Known_File_Types.reg",
+      "registryUndoKey": "Hide_Extensions_For_Known_File_Types.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": 2,
+      "defaultSelected": true,
+      "applyText": "Enabling file extensions for known file types..."
+    },
+    {
+      "featureId": "ShowHiddenFolders",
+      "label": "Show hidden files, folders and drives",
+      "tooltip": "By default, Windows hides certain files, folders and drives to prevent accidental modification or deletion. Turn this on to show all files in File Explorer.",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Show_Hidden_Folders.reg",
+      "registryUndoKey": "Hide_Hidden_Folders.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": 3,
+      "defaultSelected": false,
+      "applyText": "Unhiding hidden files, folders and drives..."
+    },
+    {
+      "featureId": "HideDupliDrive",
+      "label": "Hide duplicate removable drive entries",
+      "tooltip": "By default, Windows shows removable drives both under 'This PC' and in the navigation pane with its own entry. Enable this setting to only show removable drives under 'This PC'.",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Hide_duplicate_removable_drives_from_navigation_pane_of_File_Explorer.reg",
+      "registryUndoKey": "Show_duplicate_removable_drives_in_navigation_pane_of_File_Explorer.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": 4,
+      "defaultSelected": false,
+      "applyText": "Hiding duplicate removable drive entries from the File Explorer navigation pane..."
+    },
+    {
+      "featureId": "HideHome",
+      "label": "Hide 'Home' from navigation pane",
+      "tooltip": "Hides the 'Home' section from the File Explorer navigation pane.",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Hide_Home_from_Explorer.reg",
+      "registryUndoKey": "Show_Home_in_Explorer.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": 5,
+      "defaultSelected": false,
+      "applyText": "Hiding the 'Home' section from the File Explorer navigation pane..."
+    },
+    {
+      "featureId": "HideGallery",
+      "label": "Hide 'Gallery' from navigation pane",
+      "tooltip": "Hides the 'Gallery' section from the File Explorer navigation pane.",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Hide_Gallery_from_Explorer.reg",
+      "registryUndoKey": "Show_Gallery_in_Explorer.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": 6,
+      "defaultSelected": false,
+      "applyText": "Hiding the 'Gallery' section from the File Explorer navigation pane..."
+    },
+    {
+      "featureId": "DisableTransparency",
+      "label": "Disable transparency effects",
+      "tooltip": "This will disable transparency effects on Windows and interfaces. Which can help improve performance on older hardware.",
+      "category": "Appearance",
+      "mappedCategory": "Appearance",
+      "registryKey": "Disable_Transparency.reg",
+      "registryUndoKey": "Enable_Transparency.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling transparency effects..."
+    },
+    {
+      "featureId": "DisableAnimations",
+      "label": "Disable animations and visual effects",
+      "tooltip": "This will disable animations and some visual effects in Windows, which can make the interface feel snappier, especially on older hardware.",
+      "category": "Appearance",
+      "mappedCategory": "Appearance",
+      "registryKey": "Disable_Animations.reg",
+      "registryUndoKey": "Enable_Animations.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": true,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling animations and visual effects..."
+    },
+    {
+      "featureId": "DisableUpdateASAP",
+      "label": "Prevent getting updates as soon as they're available",
+      "tooltip": "This will prevent your PC from being among the first to receive new non-security updates. Your PC will still receive these updates eventually.",
+      "category": "Windows Update",
+      "mappedCategory": "WindowsUpdate",
+      "registryKey": "Disable_Update_ASAP.reg",
+      "registryUndoKey": "Enable_Update_ASAP.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Preventing Windows from getting updates as soon as they are available..."
+    },
+    {
+      "featureId": "PreventUpdateAutoReboot",
+      "label": "Prevent automatic restarts after updates while signed in",
+      "tooltip": "This will prevent your PC from automatically restarting after updates while any user is signed in.",
+      "category": "Windows Update",
+      "mappedCategory": "WindowsUpdate",
+      "registryKey": "Prevent_Auto_Reboot.reg",
+      "registryUndoKey": "Allow_Auto_Reboot.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Preventing automatic restarts after updates while signed in..."
+    },
+    {
+      "featureId": "DisableDeliveryOptimization",
+      "label": "Disable sharing downloaded updates with other PCs",
+      "tooltip": "This will prevent your PC from sharing downloaded updates with other PCs on the local network or on the internet. This also prevents your PC from downloading updates from other PCs.",
+      "category": "Windows Update",
+      "mappedCategory": "WindowsUpdate",
+      "registryKey": "Disable_Delivery_Optimization.reg",
+      "registryUndoKey": "Enable_Delivery_Optimization.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling sharing of downloaded updates with other PCs..."
+    },
+    {
+      "featureId": "ForceRemoveEdge",
+      "label": "Forcefully uninstall Microsoft Edge. NOT RECOMMENDED!",
+      "tooltip": "",
+      "category": null,
+      "mappedCategory": "Win11Debloat",
+      "registryKey": null,
+      "registryUndoKey": null,
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": null
+    },
+    {
+      "featureId": "HideOnedrive",
+      "label": "Hide 'OneDrive' from navigation pane",
+      "tooltip": "Hides the 'OneDrive' section from the File Explorer navigation pane.",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Hide_Onedrive_Folder.reg",
+      "registryUndoKey": "Show_Onedrive_Folder.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": 7,
+      "defaultSelected": false,
+      "applyText": "Hiding the 'OneDrive' section from the File Explorer navigation pane..."
+    },
+    {
+      "featureId": "Hide3dObjects",
+      "label": "Hide '3D objects' folder under 'This PC'",
+      "tooltip": "Hides the '3D objects' folder from the File Explorer navigation pane.",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Hide_3D_Objects_Folder.reg",
+      "registryUndoKey": "Show_3D_Objects_Folder.reg",
+      "minBuild": null,
+      "maxBuild": 21999,
+      "requiresReboot": false,
+      "priority": 8,
+      "defaultSelected": true,
+      "applyText": "Hiding the '3D objects' folder from the File Explorer navigation pane..."
+    },
+    {
+      "featureId": "HideMusic",
+      "label": "Hide 'Music' folder under 'This PC'",
+      "tooltip": "Hides the 'Music' folder from the File Explorer navigation pane.",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Hide_Music_Folder.reg",
+      "registryUndoKey": "Show_Music_Folder.reg",
+      "minBuild": null,
+      "maxBuild": 21999,
+      "requiresReboot": false,
+      "priority": 9,
+      "defaultSelected": false,
+      "applyText": "Hiding the 'Music' folder from the File Explorer navigation pane..."
+    },
+    {
+      "featureId": "AddFoldersToThisPC",
+      "label": "Add common folders back to 'This PC' page",
+      "tooltip": "This setting will add common folders like Desktop, Documents, Downloads, Music, Pictures and Videos back to the 'This PC' page in File Explorer.",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Add_All_Folders_Under_This_PC.reg",
+      "registryUndoKey": "Remove_All_Folders_Under_This_PC.reg",
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": 10,
+      "defaultSelected": false,
+      "applyText": "Adding all common folders (Desktop, Downloads, etc.) back to 'This PC' in File Explorer..."
+    },
+    {
+      "featureId": "HideIncludeInLibrary",
+      "label": "Hide 'Include in library' option in the context menu",
+      "tooltip": "Hides the 'Include in library' option from the File Explorer context menu.",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Disable_Include_in_library_from_context_menu.reg",
+      "registryUndoKey": "Enable_Include_in_library_in_context_menu.reg",
+      "minBuild": null,
+      "maxBuild": 21999,
+      "requiresReboot": false,
+      "priority": 11,
+      "defaultSelected": false,
+      "applyText": "Hiding 'Include in library' in the context menu..."
+    },
+    {
+      "featureId": "HideGiveAccessTo",
+      "label": "Hide 'Give access to' option in the context menu",
+      "tooltip": "Hides the 'Give access to' option from the File Explorer context menu.",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Disable_Give_access_to_context_menu.reg",
+      "registryUndoKey": "Enable_Give_access_to_context_menu.reg",
+      "minBuild": null,
+      "maxBuild": 21999,
+      "requiresReboot": false,
+      "priority": 12,
+      "defaultSelected": false,
+      "applyText": "Hiding 'Give access to' in the context menu..."
+    },
+    {
+      "featureId": "HideShare",
+      "label": "Hide 'Share' option in the context menu",
+      "tooltip": "Hides the 'Share' option from the File Explorer context menu.",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Disable_Share_from_context_menu.reg",
+      "registryUndoKey": "Enable_Share_in_context_menu.reg",
+      "minBuild": null,
+      "maxBuild": 21999,
+      "requiresReboot": false,
+      "priority": 13,
+      "defaultSelected": false,
+      "applyText": "Hiding 'Share' in the context menu..."
+    },
+    {
+      "featureId": "DisableBraveBloat",
+      "label": "Disable bloat in Brave browser (AI, Crypto, etc.)",
+      "tooltip": "This will disable Brave's built-in AI features, Crypto wallet, News, Rewards, Talk and VPN. This feature uses policies, which will lock down certain settings.",
+      "category": "Other",
+      "mappedCategory": "System",
+      "registryKey": "Disable_Brave_Bloat.reg",
+      "registryUndoKey": "Enable_Brave_Bloat.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Disabling Brave AI, Crypto, News, Rewards, Talk and VPN in Brave browser..."
+    },
+    {
+      "featureId": "EnableWindowsSandbox",
+      "label": "Enable Windows Sandbox",
+      "tooltip": "Windows Sandbox is a lightweight desktop environment for safely running applications in isolation. Software installed inside the Windows Sandbox environment remains 'sandboxed' and runs separately from the host machine. Only supported on Windows 11 Pro, Workstation, and Enterprise editions.",
+      "category": "Optional Windows Features",
+      "mappedCategory": "OptionalFeatures",
+      "registryKey": null,
+      "registryUndoKey": null,
+      "minBuild": 22483,
+      "maxBuild": null,
+      "requiresReboot": true,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Enabling Windows Sandbox..."
+    },
+    {
+      "featureId": "EnableWindowsSubsystemForLinux",
+      "label": "Enable Windows Subsystem for Linux",
+      "tooltip": "Windows Subsystem for Linux allows you to run a Linux environment directly on Windows without the need for a virtual machine.",
+      "category": "Optional Windows Features",
+      "mappedCategory": "OptionalFeatures",
+      "registryKey": null,
+      "registryUndoKey": null,
+      "minBuild": 22000,
+      "maxBuild": null,
+      "requiresReboot": true,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Enabling Windows Subsystem for Linux..."
+    },
+    {
+      "featureId": "ShowDriveLettersFirst",
+      "label": "Show drive letters before drive label",
+      "tooltip": "This setting will show drive letters before the drive label in File Explorer.",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Show_Drive_Letters_First.reg",
+      "registryUndoKey": "Show_Drive_Letters_Last.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Showing drive letters before drive label..."
+    },
+    {
+      "featureId": "ShowDriveLettersLast",
+      "label": "Show drive letters after drive label",
+      "tooltip": "This setting will show drive letters after the drive label in File Explorer (Default Windows behavior).",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Show_Drive_Letters_Last.reg",
+      "registryUndoKey": null,
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Showing drive letters after drive label..."
+    },
+    {
+      "featureId": "ShowNetworkDriveLettersFirst",
+      "label": "Show network drive letters before drive label",
+      "tooltip": "This setting will show only network drive letters before the drive label in File Explorer.",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Show_Network_Drive_Letters_First.reg",
+      "registryUndoKey": "Show_Drive_Letters_Last.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Showing network drive letters before drive label..."
+    },
+    {
+      "featureId": "HideDriveLetters",
+      "label": "Hide all drive letters",
+      "tooltip": "This setting will hide all drive letters from the File Explorer navigation pane and 'This PC'.",
+      "category": "File Explorer",
+      "mappedCategory": "FileExplorer",
+      "registryKey": "Hide_Drive_Letters.reg",
+      "registryUndoKey": "Show_Drive_Letters_Last.reg",
+      "minBuild": null,
+      "maxBuild": null,
+      "requiresReboot": false,
+      "priority": null,
+      "defaultSelected": false,
+      "applyText": "Hiding all drive letters..."
+    }
+  ]
+}

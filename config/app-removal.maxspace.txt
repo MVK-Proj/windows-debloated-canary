@@ -1,0 +1,15 @@
+# Extra removals for MaxSpace. These are opt-in because they can remove
+# convenience, gaming, mixed-reality, media, or cloud features people may want.
+Microsoft.GamingApp
+Microsoft.Xbox*
+Microsoft.Microsoft3DViewer
+Microsoft.MixedReality.Portal
+Microsoft.OneConnect
+Microsoft.OutlookForWindows
+Microsoft.SkypeApp
+Microsoft.Windows.Photos
+Microsoft.WindowsCamera
+Microsoft.WindowsNotepad
+Microsoft.Paint
+Microsoft.ScreenSketch
+Microsoft.BingSearch

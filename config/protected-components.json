@@ -1,0 +1,37 @@
+{
+  "appxPatterns": [
+    "Microsoft.DesktopAppInstaller",
+    "Microsoft.SecHealthUI",
+    "Microsoft.WindowsStore",
+    "Microsoft.StorePurchaseApp",
+    "Microsoft.VCLibs*",
+    "Microsoft.NET.Native*",
+    "Microsoft.UI.Xaml*",
+    "Microsoft.WindowsTerminal",
+    "Microsoft.WebMediaExtensions",
+    "Microsoft.HEIFImageExtension",
+    "Microsoft.WebpImageExtension"
+  ],
+  "services": [
+    "WinDefend",
+    "SecurityHealthService",
+    "mpssvc",
+    "wuauserv",
+    "BITS",
+    "TrustedInstaller",
+    "LicenseManager",
+    "sppsvc",
+    "RpcSs",
+    "Dnscache",
+    "Dhcp",
+    "NlaSvc",
+    "Netman",
+    "AudioSrv",
+    "Audiosrv",
+    "PlugPlay",
+    "DsmSvc",
+    "DeviceInstall",
+    "bthserv",
+    "Spooler"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "defaultBrowser": "chrome",
+  "browsers": [
+    {
+      "id": "chrome",
+      "name": "Google Chrome",
+      "description": "Mainstream Chromium browser from Google.",
+      "defaultSelected": true,
+      "installType": "winget",
+      "wingetId": "Google.Chrome",
+      "protocolProgId": "ChromeHTML",
+      "exeNames": ["chrome.exe"]
+    },
+    {
+      "id": "brave",
+      "name": "Brave",
+      "description": "Chromium browser with stronger built-in privacy defaults.",
+      "defaultSelected": false,
+      "installType": "winget",
+      "wingetId": "Brave.Brave",
+      "protocolProgId": "BraveHTML",
+      "exeNames": ["brave.exe"]
+    },
+    {
+      "id": "firefox",
+      "name": "Mozilla Firefox",
+      "description": "Independent browser from Mozilla.",
+      "defaultSelected": false,
+      "installType": "winget",
+      "wingetId": "Mozilla.Firefox",
+      "protocolProgId": "FirefoxURL",
+      "exeNames": ["firefox.exe"]
+    },
+    {
+      "id": "vivaldi",
+      "name": "Vivaldi",
+      "description": "Highly customizable Chromium browser.",
+      "defaultSelected": false,
+      "installType": "winget",
+      "wingetId": "Vivaldi.Vivaldi",
+      "protocolProgId": "VivaldiHTM",
+      "exeNames": ["vivaldi.exe"]
+    },
+    {
+      "id": "opera",
+      "name": "Opera",
+      "description": "Chromium browser from Opera.",
+      "defaultSelected": false,
+      "installType": "winget",
+      "wingetId": "Opera.Opera",
+      "protocolProgId": "OperaStable",
+      "exeNames": ["opera.exe"]
+    },
+    {
+      "id": "arc",
+      "name": "Arc",
+      "description": "Arc browser, if available on the target Windows machine.",
+      "defaultSelected": false,
+      "installType": "winget",
+      "wingetId": "TheBrowserCompany.Arc",
+      "protocolProgId": "ArcHTML",
+      "exeNames": ["arc.exe"]
+    },
+    {
+      "id": "edge",
+      "name": "Microsoft Edge",
+      "description": "Keep Edge as the browser choice; still allows Edge prompts/background tweaks.",
+      "defaultSelected": false,
+      "installType": "none",
+      "protocolProgId": "MSEdgeHTM",
+      "exeNames": ["msedge.exe"]
+    },
+    {
+      "id": "none",
+      "name": "None",
+      "description": "Do not install or switch browsers.",
+      "defaultSelected": false,
+      "installType": "none",
+      "protocolProgId": "",
+      "exeNames": []
+    }
+  ]
+}

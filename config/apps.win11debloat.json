@@ -1,0 +1,1044 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "name": "Raphire Win11Debloat",
+    "localPath": "Win11Debloat-master",
+    "upstream": "https://github.com/Raphire/Win11Debloat",
+    "importedAt": "2026-05-19T12:56:15.265Z"
+  },
+  "version": "1.1",
+  "apps": [
+    {
+      "friendlyName": "Clipchamp",
+      "appId": "Clipchamp.Clipchamp",
+      "description": "Video editor from Microsoft",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "3D Builder",
+      "appId": "Microsoft.3DBuilder",
+      "description": "Basic 3D modeling software",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Cortana",
+      "appId": "Microsoft.549981C3F5F10",
+      "description": "Microsoft Cortana voice assistant (Discontinued)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Bing Finance",
+      "appId": "Microsoft.BingFinance",
+      "description": "Finance news and tracking via Bing (Discontinued)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Bing Food And Drink",
+      "appId": "Microsoft.BingFoodAndDrink",
+      "description": "Recipes and food news via Bing (Discontinued)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Bing Health And Fitness",
+      "appId": "Microsoft.BingHealthAndFitness",
+      "description": "Health and fitness tracking/news via Bing (Discontinued)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Bing News",
+      "appId": "Microsoft.BingNews",
+      "description": "News aggregator via Bing (Replaced by Microsoft News/Start)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Bing Sports",
+      "appId": "Microsoft.BingSports",
+      "description": "Sports news and scores via Bing (Discontinued)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Bing Translator",
+      "appId": "Microsoft.BingTranslator",
+      "description": "Translation service via Bing",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Bing Travel",
+      "appId": "Microsoft.BingTravel",
+      "description": "Travel planning and news via Bing (Discontinued)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Bing Weather",
+      "appId": "Microsoft.BingWeather",
+      "description": "Weather forecast via Bing",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Copilot",
+      "appId": "Microsoft.Copilot",
+      "description": "AI assistant integrated into Windows",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Copilot+ AI Hub",
+      "appId": "Microsoft.Windows.AIHub",
+      "description": "Copilot+ AI Hub app (Windows 11 24H2+)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Microsoft PC Manager",
+      "appId": "Microsoft.PCManager",
+      "description": "Microsoft PC Manager system cleanup and optimization tool (often preinstalled)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Get Started",
+      "appId": "Microsoft.Getstarted",
+      "description": "Tips and introductory guide for Windows (Cannot be uninstalled in Windows 11)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Messaging",
+      "appId": "Microsoft.Messaging",
+      "description": "Messaging app, often integrates with Skype (Largely discontinued)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "3D Viewer",
+      "appId": "Microsoft.Microsoft3DViewer",
+      "description": "Viewer for 3D models",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Microsoft Journal",
+      "appId": "Microsoft.MicrosoftJournal",
+      "description": "Digital note-taking app optimized for pen input",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Office Hub",
+      "appId": "Microsoft.MicrosoftOfficeHub",
+      "description": "Hub to access Microsoft Office apps and documents (Precursor to Microsoft 365 app)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Power BI",
+      "appId": "Microsoft.MicrosoftPowerBIForWindows",
+      "description": "Business analytics service client",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Solitaire Collection",
+      "appId": "Microsoft.MicrosoftSolitaireCollection",
+      "description": "Collection of solitaire card games",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Sticky Notes",
+      "appId": "Microsoft.MicrosoftStickyNotes",
+      "description": "Digital sticky notes app (Discontinued & replaced by OneNote)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Mixed Reality Portal",
+      "appId": "Microsoft.MixedReality.Portal",
+      "description": "Portal for Windows Mixed Reality headsets",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Network Speed Test",
+      "appId": "Microsoft.NetworkSpeedTest",
+      "description": "Internet connection speed test utility",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Microsoft News",
+      "appId": "Microsoft.News",
+      "description": "News aggregator (Replaced Bing News, now part of Microsoft Start)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "OneNote",
+      "appId": "Microsoft.Office.OneNote",
+      "description": "Digital note-taking app (Universal Windows Platform version)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Sway",
+      "appId": "Microsoft.Office.Sway",
+      "description": "Presentation and storytelling app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "One Connect",
+      "appId": "Microsoft.OneConnect",
+      "description": "Mobile Operator management app (Replaced by Mobile Plans)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Print 3D",
+      "appId": "Microsoft.Print3D",
+      "description": "3D printing preparation software",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Power Automate",
+      "appId": "Microsoft.PowerAutomateDesktop",
+      "description": "Desktop automation tool (RPA)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Skype (UWP)",
+      "appId": "Microsoft.SkypeApp",
+      "description": "Skype communication app, Universal Windows Platform version (Discontinued)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Microsoft To Do",
+      "appId": "Microsoft.Todos",
+      "description": "To-do list and task management app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Dev Home",
+      "appId": "Microsoft.Windows.DevHome",
+      "description": "Developer dashboard and tool configuration utility (Discontinued)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Alarms & Clock",
+      "appId": "Microsoft.WindowsAlarms",
+      "description": "Alarms & Clock app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Feedback Hub",
+      "appId": "Microsoft.WindowsFeedbackHub",
+      "description": "App for providing feedback to Microsoft on Windows",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Windows Maps",
+      "appId": "Microsoft.WindowsMaps",
+      "description": "Mapping and navigation app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Sound Recorder",
+      "appId": "Microsoft.WindowsSoundRecorder",
+      "description": "Basic audio recording app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Xbox Console Companion",
+      "appId": "Microsoft.XboxApp",
+      "description": "Old Xbox Console Companion App (Discontinued)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Movies & TV",
+      "appId": "Microsoft.ZuneVideo",
+      "description": "Movies & TV app for renting/buying/playing video content (Rebranded as \"Films & TV\")",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Family Safety",
+      "appId": "MicrosoftCorporationII.MicrosoftFamily",
+      "description": "Family Safety App for managing family accounts and settings",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Quick Assist",
+      "appId": "MicrosoftCorporationII.QuickAssist",
+      "description": "Remote assistance tool",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Microsoft Teams (Old)",
+      "appId": "MicrosoftTeams",
+      "description": "Old Microsoft Teams personal (MS Store version)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Microsoft Teams (New)",
+      "appId": "MSTeams",
+      "description": "New Microsoft Teams app (Work/School or Personal)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "ACG Media Player",
+      "appId": "ACGMediaPlayer",
+      "description": "Media player app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Actipro Software",
+      "appId": "ActiproSoftwareLLC",
+      "description": "Potentially UI controls or software components, often bundled by OEMs",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Adobe Photoshop Express",
+      "appId": "AdobeSystemsIncorporated.AdobePhotoshopExpress",
+      "description": "Basic photo editing app from Adobe",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Amazon",
+      "appId": "Amazon.com.Amazon",
+      "description": "Amazon shopping app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Prime Video",
+      "appId": "AmazonVideo.PrimeVideo",
+      "description": "Amazon Prime Video streaming service app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Asphalt 8",
+      "appId": "Asphalt8Airborne",
+      "description": "Racing game",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Autodesk SketchBook",
+      "appId": "AutodeskSketchBook",
+      "description": "Digital drawing and sketching app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Caesars Slots",
+      "appId": "CaesarsSlotsFreeCasino",
+      "description": "Casino slot machine game",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Cooking Fever",
+      "appId": "COOKINGFEVER",
+      "description": "Restaurant simulation game",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "CyberLink Media Suite",
+      "appId": "CyberLinkMediaSuiteEssentials",
+      "description": "Multimedia software suite (often preinstalled by OEMs)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Disney Magic Kingdoms",
+      "appId": "DisneyMagicKingdoms",
+      "description": "Disney theme park building game",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Disney",
+      "appId": "Disney",
+      "description": "General Disney content app (may vary by region/OEM, often Disney+)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Drawboard PDF",
+      "appId": "DrawboardPDF",
+      "description": "PDF viewing and annotation app, often focused on pen input",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Duolingo",
+      "appId": "Duolingo-LearnLanguagesforFree",
+      "description": "Language learning app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Eclipse Manager",
+      "appId": "EclipseManager",
+      "description": "Often related to specific OEM software or utilities (e.g. for managing screen settings)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Facebook",
+      "appId": "Facebook",
+      "description": "Facebook social media app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "FarmVille 2",
+      "appId": "FarmVille2CountryEscape",
+      "description": "Farming simulation game",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Fitbit",
+      "appId": "fitbit",
+      "description": "Fitbit activity tracker companion app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Flipboard",
+      "appId": "Flipboard",
+      "description": "News and social network aggregator styled as a magazine",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Hidden City",
+      "appId": "HiddenCity",
+      "description": "Hidden object puzzle adventure game",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Hulu",
+      "appId": "HULULLC.HULUPLUS",
+      "description": "Hulu streaming service app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "iHeartRadio",
+      "appId": "iHeartRadio",
+      "description": "Internet radio streaming app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Instagram",
+      "appId": "Instagram",
+      "description": "Instagram social media app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Bubble Witch 3",
+      "appId": "king.com.BubbleWitch3Saga",
+      "description": "Puzzle game from King",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Candy Crush Saga",
+      "appId": "king.com.CandyCrushSaga",
+      "description": "Puzzle game from King",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Candy Crush Soda",
+      "appId": "king.com.CandyCrushSodaSaga",
+      "description": "Puzzle game from King",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "LinkedIn",
+      "appId": "LinkedInforWindows",
+      "description": "LinkedIn professional networking app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "March of Empires",
+      "appId": "MarchofEmpires",
+      "description": "Strategy game",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Netflix",
+      "appId": "Netflix",
+      "description": "Netflix streaming service app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "NYT Crossword",
+      "appId": "NYTCrossword",
+      "description": "New York Times crossword puzzle app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "One Calendar",
+      "appId": "OneCalendar",
+      "description": "Calendar aggregation app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Pandora",
+      "appId": "PandoraMediaInc",
+      "description": "Pandora music streaming app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Phototastic Collage",
+      "appId": "PhototasticCollage",
+      "description": "Photo collage creation app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "PicsArt",
+      "appId": "PicsArt-PhotoStudio",
+      "description": "Photo editing and creative app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Plex",
+      "appId": "Plex",
+      "description": "Media server and player app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Polarr Photo Editor",
+      "appId": "PolarrPhotoEditorAcademicEdition",
+      "description": "Photo editing app (Academic Edition)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Royal Revolt",
+      "appId": "Royal Revolt",
+      "description": "Tower defense / strategy game",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Shazam",
+      "appId": "Shazam",
+      "description": "Music identification app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Live Wallpaper",
+      "appId": "Sidia.LiveWallpaper",
+      "description": "Live wallpaper app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Sling TV",
+      "appId": "SlingTV",
+      "description": "Live TV streaming service app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Spotify",
+      "appId": "Spotify",
+      "description": "Spotify music streaming app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "TikTok",
+      "appId": "TikTok",
+      "description": "TikTok short-form video app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "TuneIn Radio",
+      "appId": "TuneInRadio",
+      "description": "Internet radio streaming app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Twitter",
+      "appId": "Twitter",
+      "description": "Twitter (now X) social media app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Viber",
+      "appId": "Viber",
+      "description": "Messaging and calling app",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "WinZip",
+      "appId": "WinZipUniversal",
+      "description": "File compression and extraction utility (Universal Windows Platform version)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Wunderlist",
+      "appId": "Wunderlist",
+      "description": "To-do list app (Acquired by Microsoft, functionality moved to Microsoft To Do)",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "XING",
+      "appId": "XING",
+      "description": "Professional networking platform popular in German-speaking countries",
+      "selectedByDefault": true,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Bing Search",
+      "appId": "Microsoft.BingSearch",
+      "description": "Web Search from Microsoft Bing (Integrates into Windows Search)",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Microsoft Edge",
+      "appId": [
+        "Microsoft.Edge",
+        "XPFFTQ037JWMHS"
+      ],
+      "description": "Windows' default browser, WARNING: Removing this app also removes the only browser from Windows Sandbox and could affect other apps",
+      "selectedByDefault": false,
+      "recommendation": "unsafe"
+    },
+    {
+      "friendlyName": "Xbox Gaming App",
+      "appId": "Microsoft.GamingApp",
+      "description": "Modern Xbox Gaming App, required for installing some PC games",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Get Help",
+      "appId": "Microsoft.GetHelp",
+      "description": "Required for some Windows 11 Troubleshooters and support interactions",
+      "selectedByDefault": false,
+      "recommendation": "unsafe"
+    },
+    {
+      "friendlyName": "Microsoft 365 Companions",
+      "appId": "Microsoft.M365Companions",
+      "description": "Microsoft 365 (Business) Calendar, Files and People mini-apps, these apps may be reinstalled if enabled by your Microsoft 365 admin",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Paint 3D",
+      "appId": "Microsoft.MSPaint",
+      "description": "Paint 3D (Modern paint application with 3D features)",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "OneDrive",
+      "appId": "Microsoft.OneDrive",
+      "description": "OneDrive consumer cloud storage client",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Outlook for Windows",
+      "appId": "Microsoft.OutlookForWindows",
+      "description": "New Outlook for Windows mail client",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Paint",
+      "appId": "Microsoft.Paint",
+      "description": "Classic Paint (Traditional 2D paint application)",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "People",
+      "appId": "Microsoft.People",
+      "description": "Required for & included with Mail & Calendar (discontinued)",
+      "selectedByDefault": false,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Remote Desktop",
+      "appId": "Microsoft.RemoteDesktop",
+      "description": "Remote Desktop client app",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Snipping Tool",
+      "appId": "Microsoft.ScreenSketch",
+      "description": "Snipping Tool (Screenshot and annotation tool)",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Widgets Experience",
+      "appId": "Microsoft.StartExperiencesApp",
+      "description": "This app powers Windows Widgets My Feed",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Whiteboard",
+      "appId": "Microsoft.Whiteboard",
+      "description": "Digital collaborative whiteboard app",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Photos",
+      "appId": "Microsoft.Windows.Photos",
+      "description": "Default photo viewing and basic editing app",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Calculator",
+      "appId": "Microsoft.WindowsCalculator",
+      "description": "Calculator app",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Camera",
+      "appId": "Microsoft.WindowsCamera",
+      "description": "Camera app for using built-in or connected cameras",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Mail & Calendar",
+      "appId": "Microsoft.windowscommunicationsapps",
+      "description": "Mail & Calendar app suite (Discontinued)",
+      "selectedByDefault": false,
+      "recommendation": "safe"
+    },
+    {
+      "friendlyName": "Notepad",
+      "appId": "Microsoft.WindowsNotepad",
+      "description": "Notepad text editor app",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Microsoft Store",
+      "appId": "Microsoft.WindowsStore",
+      "description": "Microsoft Store, WARNING: This app cannot be reinstalled easily if removed!",
+      "selectedByDefault": false,
+      "recommendation": "unsafe"
+    },
+    {
+      "friendlyName": "Windows Terminal",
+      "appId": "Microsoft.WindowsTerminal",
+      "description": "Default terminal app in windows 11 (Command Prompt, PowerShell, WSL)",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Xbox TCUI Framework",
+      "appId": "Microsoft.Xbox.TCUI",
+      "description": "UI framework, seems to be required for Microsoft Store, photos and certain games",
+      "selectedByDefault": false,
+      "recommendation": "unsafe"
+    },
+    {
+      "friendlyName": "Xbox Game Overlay",
+      "appId": "Microsoft.XboxGameOverlay",
+      "description": "Game overlay, required/useful for some games (Part of Xbox Game Bar)",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Xbox Gaming Overlay",
+      "appId": "Microsoft.XboxGamingOverlay",
+      "description": "Game overlay, required/useful for some games (Part of Xbox Game Bar)",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Xbox Identity Provider",
+      "appId": "Microsoft.XboxIdentityProvider",
+      "description": "Xbox sign-in framework, required for some games and Xbox services",
+      "selectedByDefault": false,
+      "recommendation": "unsafe"
+    },
+    {
+      "friendlyName": "Xbox Speech To Text",
+      "appId": "Microsoft.XboxSpeechToTextOverlay",
+      "description": "Accessibility feature required for some games, WARNING: This app cannot be reinstalled easily!",
+      "selectedByDefault": false,
+      "recommendation": "unsafe"
+    },
+    {
+      "friendlyName": "Phone Link",
+      "appId": "Microsoft.YourPhone",
+      "description": "Phone link (Connects Android/iOS phone to PC)",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Media Player",
+      "appId": "Microsoft.ZuneMusic",
+      "description": "Modern Media Player (Replaced Groove Music, plays local audio/video)",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Cross Device Experience",
+      "appId": "MicrosoftWindows.CrossDevice",
+      "description": "Phone integration within File Explorer, Camera and more (Part of Phone Link features)",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Windows Web Experience Pack",
+      "appId": "MicrosoftWindows.Client.WebExperience",
+      "description": "Helps deliver and update certain features, like Widgets, through the Microsoft Store",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Widgets Platform Runtime",
+      "appId": "Microsoft.WidgetsPlatformRuntime",
+      "description": "Runtime required for Windows Widgets to function",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP AI Experience Center",
+      "appId": "AD2F1837.HPAIExperienceCenter",
+      "description": "HP OEM software, AI-enhanced features and support",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP Connected Music",
+      "appId": "AD2F1837.HPConnectedMusic",
+      "description": "HP OEM software for music (Potentially discontinued)",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP Connected Photo",
+      "appId": "AD2F1837.HPConnectedPhotopoweredbySnapfish",
+      "description": "HP OEM software for photos, integrated with Snapfish (Potentially discontinued)",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP Desktop Support Utilities",
+      "appId": "AD2F1837.HPDesktopSupportUtilities",
+      "description": "HP OEM software providing desktop support tools",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP Easy Clean",
+      "appId": "AD2F1837.HPEasyClean",
+      "description": "HP OEM software for system cleaning or optimization",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP File Viewer",
+      "appId": "AD2F1837.HPFileViewer",
+      "description": "HP OEM software for viewing specific file types",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP JumpStarts",
+      "appId": "AD2F1837.HPJumpStarts",
+      "description": "HP OEM software for tutorials, app discovery, or quick access to HP features",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP PC Hardware Diagnostics",
+      "appId": "AD2F1837.HPPCHardwareDiagnosticsWindows",
+      "description": "HP OEM software for PC hardware diagnostics",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP Power Manager",
+      "appId": "AD2F1837.HPPowerManager",
+      "description": "HP OEM software for managing power settings and battery",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP Printer Control",
+      "appId": "AD2F1837.HPPrinterControl",
+      "description": "HP OEM software for managing HP printers",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP Privacy Settings",
+      "appId": "AD2F1837.HPPrivacySettings",
+      "description": "HP OEM software for managing privacy settings",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP QuickDrop",
+      "appId": "AD2F1837.HPQuickDrop",
+      "description": "HP OEM software for quick file transfer between devices",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP QuickTouch",
+      "appId": "AD2F1837.HPQuickTouch",
+      "description": "HP OEM software, possibly for touch-specific shortcuts or controls",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP Registration",
+      "appId": "AD2F1837.HPRegistration",
+      "description": "HP OEM software for product registration",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP Support Assistant",
+      "appId": "AD2F1837.HPSupportAssistant",
+      "description": "HP OEM software for support, updates, and troubleshooting",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP Sure Shield AI",
+      "appId": "AD2F1837.HPSureShieldAI",
+      "description": "HP OEM security software, likely AI-based threat protection",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP System Information",
+      "appId": "AD2F1837.HPSystemInformation",
+      "description": "HP OEM software for displaying system information",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP Welcome",
+      "appId": "AD2F1837.HPWelcome",
+      "description": "HP OEM software providing a welcome experience or initial setup help",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "HP WorkWell",
+      "appId": "AD2F1837.HPWorkWell",
+      "description": "HP OEM software focused on well-being, possibly with break reminders or ergonomic tips",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "myHP",
+      "appId": "AD2F1837.myHP",
+      "description": "HP OEM central hub app for device info, support, and services",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Lenovo Vantage",
+      "appId": "E046963F.LenovoCompanion",
+      "description": "Lenovo OEM hub app for device settings, updates, and support",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Lenovo Vantage Service",
+      "appId": "LenovoCompanyLimited.LenovoVantageService",
+      "description": "Background service component for Lenovo Vantage",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Dell SupportAssist",
+      "appId": "DellInc.DellSupportAssistforPCs",
+      "description": "Dell OEM support, diagnostic, and update tool",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Dell Digital Delivery Services",
+      "appId": "DellInc.DellDigitalDelivery",
+      "description": "Dell OEM software for delivering pre-purchased software",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    },
+    {
+      "friendlyName": "Dell Mobile Connect",
+      "appId": "DellInc.DellMobileConnect",
+      "description": "Dell OEM app for linking Android/iOS phone to PC (superseded by Phone Link)",
+      "selectedByDefault": false,
+      "recommendation": "optional"
+    }
+  ]
+}

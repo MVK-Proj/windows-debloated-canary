@@ -1,0 +1,27 @@
+# WinGet IDs/names commonly seen as OEM, trial, consumer, or promotion installs.
+# The script treats these as opt-in cleanup targets and records failures/skips.
+Microsoft.Teams
+Microsoft.OneDrive
+Microsoft.OutlookForWindows
+Microsoft.DevHome
+Microsoft.PowerAutomateDesktop
+Microsoft.Xbox
+Microsoft.XboxGameBar
+Microsoft.XboxGamingOverlay
+Microsoft.GamingServices
+Spotify.Spotify
+TikTok.TikTok
+Disney.DisneyPlus
+Netflix.Netflix
+Amazon.PrimeVideo
+Facebook.Facebook
+Instagram.Instagram
+Dropbox.Dropbox
+McAfee.LiveSafe
+McAfee.TotalProtection
+Norton.360
+ExpressVPN.ExpressVPN
+WildTangent.WildTangentGames
+CyberLink.MediaSuite
+Adobe.PhotoshopExpress
+Corel.WinZip

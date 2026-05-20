@@ -1,0 +1,6 @@
+*.log
+*.tmp
+dry-run.json
+run-*.json
+failed-*.json
+.DS_Store
