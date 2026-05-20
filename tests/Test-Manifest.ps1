@@ -15,10 +15,11 @@ $importedDefaultsPath = Join-Path $Root 'config/defaults.win11debloat.json'
 $browsersPath = Join-Path $Root 'config/browsers.json'
 $protectedPath = Join-Path $Root 'config/protected-components.json'
 $devAppsPath = Join-Path $Root 'config/dev-apps.json'
+$featureStatusPath = Join-Path $Root 'config/feature-status.json'
 $scriptPath = Join-Path $Root 'Invoke-WinDeepDebloat.ps1'
 $guiScriptPath = Join-Path $Root 'Start-WindowsDebloatedCanary.ps1'
 
-foreach ($path in @($manifestPath, $importedManifestPath, $importedAppsPath, $importedFeaturesPath, $importedDefaultsPath, $browsersPath, $protectedPath, $devAppsPath, $scriptPath, $guiScriptPath)) {
+foreach ($path in @($manifestPath, $importedManifestPath, $importedAppsPath, $importedFeaturesPath, $importedDefaultsPath, $browsersPath, $protectedPath, $devAppsPath, $featureStatusPath, $scriptPath, $guiScriptPath)) {
     if (-not (Test-Path $path)) {
         throw "Missing required file: $path"
     }
@@ -32,8 +33,9 @@ $importedDefaults = Get-Content -Path $importedDefaultsPath -Raw | ConvertFrom-J
 $browsers = Get-Content -Path $browsersPath -Raw | ConvertFrom-Json
 $protected = Get-Content -Path $protectedPath -Raw | ConvertFrom-Json
 $devApps = Get-Content -Path $devAppsPath -Raw | ConvertFrom-Json
+$featureStatus = Get-Content -Path $featureStatusPath -Raw | ConvertFrom-Json
 
-if ($manifest.schemaVersion -ne 1 -or $importedManifest.schemaVersion -ne 1) {
+if ($manifest.schemaVersion -ne 1 -or $importedManifest.schemaVersion -ne 1 -or $featureStatus.schemaVersion -ne 1) {
     throw 'Unsupported manifest schemaVersion.'
 }
 
@@ -41,6 +43,7 @@ $ids = @{}
 $required = @('id', 'category', 'description', 'risk', 'defaultProfiles', 'type', 'requiresAdmin', 'osSupport', 'rebootRequired')
 $validProfiles = @('Balanced', 'Privacy', 'Gaming', 'MaxSpace', 'Custom')
 $validOs = @('Windows10', 'Windows11')
+$validStatuses = @('Stable', 'Beta', 'Alpha', 'Unreleased')
 
 foreach ($action in @($manifest.actions) + @($importedManifest.actions)) {
     foreach ($name in $required) {
@@ -195,6 +198,40 @@ foreach ($browser in $browsers.browsers) {
 }
 if (-not $browserIds.ContainsKey($browsers.defaultBrowser)) {
     throw "Default browser '$($browsers.defaultBrowser)' is not in browsers catalog."
+}
+
+foreach ($statusName in $validStatuses) {
+    if (-not ($featureStatus.statuses.PSObject.Properties.Name -contains $statusName)) {
+        throw "feature-status.json is missing status definition '$statusName'."
+    }
+}
+foreach ($name in @('nativeActions', 'importedWin11DebloatActions', 'importedWin11DebloatFeatures', 'importedApps', 'browsers', 'developerApps')) {
+    if (-not ($featureStatus.defaults.PSObject.Properties.Name -contains $name)) {
+        throw "feature-status.json defaults missing '$name'."
+    }
+    if ($validStatuses -notcontains $featureStatus.defaults.$name) {
+        throw "feature-status.json default '$name' has invalid status '$($featureStatus.defaults.$name)'."
+    }
+}
+$statusIds = @{}
+foreach ($feature in @($featureStatus.features)) {
+    foreach ($name in @('id', 'name', 'status', 'area', 'summary')) {
+        if (-not ($feature.PSObject.Properties.Name -contains $name)) {
+            throw "Status feature is missing '$name': $($feature | ConvertTo-Json -Compress)"
+        }
+    }
+    if ($statusIds.ContainsKey($feature.id)) {
+        throw "Duplicate status feature id: $($feature.id)"
+    }
+    $statusIds[$feature.id] = $true
+    if ($validStatuses -notcontains $feature.status) {
+        throw "Status feature '$($feature.id)' has invalid status '$($feature.status)'."
+    }
+}
+foreach ($requiredStatus in @('gui.launcher', 'engine.manifest-actions', 'engine.dry-run', 'engine.rollback', 'win11debloat.imported-actions', 'apps.appx-removal', 'browser.replacement', 'devapps.install', 'start-menu.binary-pins', 'edge.force-removal')) {
+    if (-not $statusIds.ContainsKey($requiredStatus)) {
+        throw "Required status feature missing: $requiredStatus"
+    }
 }
 
 foreach ($path in @($scriptPath, $guiScriptPath)) {

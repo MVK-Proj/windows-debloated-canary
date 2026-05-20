@@ -24,6 +24,7 @@ param(
     [switch]$ListFeatures,
     [switch]$ListApps,
     [switch]$ListBrowsers,
+    [switch]$ListStatus,
     [string]$Explain,
     [string]$ExportConfig,
     [string]$ImportConfig,
@@ -172,6 +173,36 @@ function Import-JsonFile {
     return Get-Content -Path $Path -Raw | ConvertFrom-Json
 }
 
+function Get-FeatureStatusConfig {
+    $path = Join-Path $script:Root 'config/feature-status.json'
+    if (-not (Test-Path $path)) {
+        return [pscustomobject]@{
+            statuses = [pscustomobject]@{}
+            defaults = [pscustomobject]@{
+                nativeActions = 'Stable'
+                importedWin11DebloatActions = 'Beta'
+                importedWin11DebloatFeatures = 'Beta'
+                importedApps = 'Beta'
+                browsers = 'Beta'
+                developerApps = 'Alpha'
+            }
+            features = @()
+        }
+    }
+    return Import-JsonFile -Path $path
+}
+
+function Get-FeatureStatus {
+    param(
+        [string]$Id,
+        [string]$Fallback = 'Beta'
+    )
+    $config = Get-FeatureStatusConfig
+    $match = @(Convert-ToArray $config.features | Where-Object { $_.id -eq $Id } | Select-Object -First 1)
+    if ($match.Count -gt 0) { return [string]$match[0].status }
+    return $Fallback
+}
+
 function Import-RunConfig {
     param([string]$Path)
     if ([string]::IsNullOrWhiteSpace($Path)) { return }
@@ -260,39 +291,53 @@ function Get-ImportedFeatures {
 
 function Show-FeatureList {
     $features = Get-ImportedFeatures
+    $status = Get-FeatureStatusConfig
     $features | Sort-Object mappedCategory, featureId | ForEach-Object {
         $default = if ($_.defaultSelected) { 'default' } else { 'opt-in' }
-        Write-Host ("{0,-34} {1,-16} {2}" -f $_.featureId, $default, $_.label)
+        $maturity = [string]$status.defaults.importedWin11DebloatFeatures
+        Write-Host ("{0,-34} {1,-10} {2,-16} {3}" -f $_.featureId, $maturity, $default, $_.label)
     }
 }
 
 function Show-AppList {
     $path = Join-Path $script:Root 'config/apps.win11debloat.json'
     $apps = @(Convert-ToArray (Import-JsonFile -Path $path).apps)
+    $status = Get-FeatureStatusConfig
     $apps | Sort-Object recommendation, friendlyName | ForEach-Object {
         $default = if ($_.selectedByDefault) { 'default' } else { 'opt-in' }
-        Write-Host ("{0,-44} {1,-8} {2,-8} {3}" -f $_.appId, $_.recommendation, $default, $_.friendlyName)
+        Write-Host ("{0,-44} {1,-10} {2,-8} {3,-8} {4}" -f $_.appId, $status.defaults.importedApps, $_.recommendation, $default, $_.friendlyName)
     }
 }
 
 function Show-BrowserList {
     $config = Get-BrowserCatalog
+    $status = Get-FeatureStatusConfig
     @(Convert-ToArray $config.browsers) | ForEach-Object {
         $default = if ($_.id -eq $config.defaultBrowser) { 'default' } else { 'opt-in' }
-        Write-Host ("{0,-12} {1,-8} {2}" -f $_.id, $default, $_.description)
+        Write-Host ("{0,-12} {1,-10} {2,-8} {3}" -f $_.id, $status.defaults.browsers, $default, $_.description)
+    }
+}
+
+function Show-StatusList {
+    $config = Get-FeatureStatusConfig
+    @(Convert-ToArray $config.features) | Sort-Object status, area, name | ForEach-Object {
+        Write-Host ("{0,-12} {1,-18} {2,-38} {3}" -f $_.status, $_.area, $_.name, $_.summary)
     }
 }
 
 function Show-Explanation {
     param([string]$Id, [object[]]$Actions)
+    $statusConfig = Get-FeatureStatusConfig
     $feature = Get-ImportedFeatures | Where-Object { $_.featureId -eq $Id -or $_.label -like $Id } | Select-Object -First 1
     $action = $Actions | Where-Object { $_.id -eq $Id -or $_.featureId -eq $Id } | Select-Object -First 1
     $appPath = Join-Path $script:Root 'config/apps.win11debloat.json'
     $app = if (Test-Path $appPath) { @(Convert-ToArray (Import-JsonFile -Path $appPath).apps) | Where-Object { $_.appId -eq $Id -or $_.friendlyName -like $Id } | Select-Object -First 1 } else { $null }
     $browser = @(Convert-ToArray (Get-BrowserCatalog).browsers) | Where-Object { $_.id -eq $Id -or $_.name -like $Id } | Select-Object -First 1
+    $statusEntry = @(Convert-ToArray $statusConfig.features | Where-Object { $_.id -eq $Id -or $_.name -like $Id } | Select-Object -First 1)
 
     if ($feature) {
         Write-Host "Feature: $($feature.featureId)"
+        Write-Host "Status: $($statusConfig.defaults.importedWin11DebloatFeatures)"
         Write-Host "Label: $($feature.label)"
         Write-Host "Category: $($feature.category)"
         Write-Host "Default: $($feature.defaultSelected)"
@@ -302,12 +347,16 @@ function Show-Explanation {
     }
     if ($action) {
         Write-Host "Action: $($action.id)"
+        $actionSource = if ($action.PSObject.Properties.Name -contains 'source') { [string]$action.source } else { 'Native' }
+        $actionStatus = if ($actionSource -eq 'Win11Debloat') { $statusConfig.defaults.importedWin11DebloatActions } else { $statusConfig.defaults.nativeActions }
+        Write-Host "Status: $actionStatus"
         Write-Host "Type: $($action.type)"
         Write-Host "Operations: $(@(Convert-ToArray $action.operations).Count)"
         Write-Host "Rollback operations: $(@(Convert-ToArray $action.undoOperations).Count)"
     }
     if ($app) {
         Write-Host "App: $($app.friendlyName)"
+        Write-Host "Status: $($statusConfig.defaults.importedApps)"
         Write-Host "AppId: $($app.appId)"
         Write-Host "Recommendation: $($app.recommendation)"
         Write-Host "Default removal: $($app.selectedByDefault)"
@@ -315,11 +364,18 @@ function Show-Explanation {
     }
     if ($browser) {
         Write-Host "Browser: $($browser.name)"
+        Write-Host "Status: $($statusConfig.defaults.browsers)"
         Write-Host "Install: $($browser.installType) $($browser.wingetId)"
         Write-Host "Default ProgId: $($browser.protocolProgId)"
         Write-Host "Description: $($browser.description)"
     }
-    if (-not $feature -and -not $action -and -not $app -and -not $browser) {
+    if ($statusEntry.Count -gt 0) {
+        Write-Host "Tracked capability: $($statusEntry[0].name)"
+        Write-Host "Status: $($statusEntry[0].status)"
+        Write-Host "Area: $($statusEntry[0].area)"
+        Write-Host "Summary: $($statusEntry[0].summary)"
+    }
+    if (-not $feature -and -not $action -and -not $app -and -not $browser -and $statusEntry.Count -eq 0) {
         Write-Host "No feature, action, app, or browser matched '$Id'."
     }
 }
@@ -1405,6 +1461,7 @@ try {
     if ($ListFeatures) { Show-FeatureList; return }
     if ($ListApps) { Show-AppList; return }
     if ($ListBrowsers) { Show-BrowserList; return }
+    if ($ListStatus) { Show-StatusList; return }
     if ($Explain) { Show-Explanation -Id $Explain -Actions $allActions; return }
     if ($ExportConfig) { Export-RunConfig -Path $ExportConfig; return }
 

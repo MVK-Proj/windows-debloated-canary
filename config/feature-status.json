@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "statuses": {
+    "Stable": {
+      "label": "Stable",
+      "description": "Covered by validation and expected to behave consistently on supported Windows 10/11 builds."
+    },
+    "Beta": {
+      "label": "Beta",
+      "description": "Implemented and available, but should be previewed first because Windows behavior can vary by build, edition, or installed packages."
+    },
+    "Alpha": {
+      "label": "Alpha",
+      "description": "Experimental canary functionality intended for testers. Dry-run reports and rollback notes are required reading."
+    },
+    "Unreleased": {
+      "label": "Unreleased",
+      "description": "Tracked in the project but not enabled as an automated workflow yet."
+    }
+  },
+  "defaults": {
+    "nativeActions": "Stable",
+    "importedWin11DebloatActions": "Beta",
+    "importedWin11DebloatFeatures": "Beta",
+    "importedApps": "Beta",
+    "browsers": "Beta",
+    "developerApps": "Alpha"
+  },
+  "features": [
+    {
+      "id": "gui.launcher",
+      "name": "Native Windows GUI launcher",
+      "status": "Beta",
+      "area": "GUI",
+      "summary": "WPF command builder for previewing and applying debloat runs with Windows-native controls."
+    },
+    {
+      "id": "engine.manifest-actions",
+      "name": "Manifest action engine",
+      "status": "Stable",
+      "area": "Core",
+      "summary": "Applies registry, service, scheduled task, optional feature, and cleanup actions from JSON manifests."
+    },
+    {
+      "id": "engine.dry-run",
+      "name": "Dry-run reports",
+      "status": "Stable",
+      "area": "Core",
+      "summary": "Writes a JSON action plan without mutating Windows."
+    },
+    {
+      "id": "engine.rollback",
+      "name": "Rollback from run report",
+      "status": "Beta",
+      "area": "Safety",
+      "summary": "Replays captured pre-state for reversible changes and records manual recovery notes for the rest."
+    },
+    {
+      "id": "win11debloat.imported-actions",
+      "name": "Imported Win11Debloat registry features",
+      "status": "Beta",
+      "area": "Win11Debloat",
+      "summary": "Imports upstream app, feature, default, registry, undo, and Sysprep metadata into auditable manifests."
+    },
+    {
+      "id": "apps.appx-removal",
+      "name": "Microsoft Store app removal",
+      "status": "Beta",
+      "area": "Apps",
+      "summary": "Removes selected AppX and provisioned packages while honoring protected component patterns."
+    },
+    {
+      "id": "apps.winget-bloat",
+      "name": "WinGet bloat removal",
+      "status": "Alpha",
+      "area": "Apps",
+      "summary": "Optional uninstall pass for selected WinGet package IDs."
+    },
+    {
+      "id": "browser.replacement",
+      "name": "Browser replacement",
+      "status": "Beta",
+      "area": "Browsers",
+      "summary": "Installs selected browsers through WinGet and supports default-app association import for new users."
+    },
+    {
+      "id": "browser.edge-tweaks",
+      "name": "Edge background and prompt controls",
+      "status": "Beta",
+      "area": "Browsers",
+      "summary": "Applies supported Edge policy keys for background mode, startup boost, and first-run/default prompts."
+    },
+    {
+      "id": "devapps.install",
+      "name": "Developer app setup",
+      "status": "Alpha",
+      "area": "Developer",
+      "summary": "Opt-in install flow for Git, Node.js, GitHub CLI, VS Code, Python, Cursor, Codex CLI, and related tools."
+    },
+    {
+      "id": "optional.sandbox",
+      "name": "Windows Sandbox enablement",
+      "status": "Beta",
+      "area": "OptionalFeatures",
+      "summary": "Enables the built-in Windows Sandbox optional feature when supported by the OS edition."
+    },
+    {
+      "id": "optional.wsl",
+      "name": "WSL enablement",
+      "status": "Beta",
+      "area": "OptionalFeatures",
+      "summary": "Enables WSL-related Windows optional features; distro setup remains user-controlled."
+    },
+    {
+      "id": "cleanup.temp-component",
+      "name": "Temp and component cleanup",
+      "status": "Stable",
+      "area": "Cleanup",
+      "summary": "Clears temp folders and runs DISM component cleanup through supported Windows tools."
+    },
+    {
+      "id": "cleanup.storage-risk",
+      "name": "Hibernation, reserved storage, and Windows.old cleanup",
+      "status": "Alpha",
+      "area": "Cleanup",
+      "summary": "Risk-gated space reclamation switches that can surprise users and should be tested on disposable machines."
+    },
+    {
+      "id": "start-menu.binary-pins",
+      "name": "Start menu binary pin replacement",
+      "status": "Unreleased",
+      "area": "StartSearch",
+      "summary": "Tracked from Win11Debloat but intentionally not automated in this canary engine."
+    },
+    {
+      "id": "edge.force-removal",
+      "name": "Force Microsoft Edge removal",
+      "status": "Unreleased",
+      "area": "Browsers",
+      "summary": "Tracked as a manual/upstream workflow; this project prefers supported browser replacement and policy controls."
+    },
+    {
+      "id": "gui.feature-browser",
+      "name": "Per-feature GUI browser",
+      "status": "Unreleased",
+      "area": "GUI",
+      "summary": "Planned table for selecting individual imported feature IDs inside the GUI."
+    }
+  ]
+}
