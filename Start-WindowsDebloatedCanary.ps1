@@ -5,9 +5,9 @@ Native GUI launcher for Windows Debloated Canary.
 
 .DESCRIPTION
 Windows Debloated Canary is a polished WPF front end for Invoke-WinDeepDebloat.ps1.
-It uses standard Windows controls, system colors, and accent-styled buttons so it
-feels like a native Windows 10/11 utility while keeping every generated command
-visible to testers.
+The GUI reads the user's Windows accent color and dark/light mode from the system,
+applies DWM dark-title-bar styling, attempts Mica on Windows 11, and uses
+SystemColors for every other visual element so it follows the host theme.
 #>
 [CmdletBinding()]
 param()
@@ -23,16 +23,164 @@ Add-Type -AssemblyName PresentationFramework
 Add-Type -AssemblyName PresentationCore
 Add-Type -AssemblyName WindowsBase
 
+# ---------------------------------------------------------------------------
+# DWM / Win32 helpers (P/Invoke)
+# ---------------------------------------------------------------------------
+
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+
+public static class WinNative {
+
+    // ── DWM ──────────────────────────────────────────────────────────────────
+    [DllImport("dwmapi.dll", EntryPoint = "DwmSetWindowAttribute")]
+    private static extern int DwmSetWindowAttribute(IntPtr hwnd, uint attr, ref int value, uint size);
+
+    /// <summary>Apply/remove the dark-mode title bar (DWMWA_USE_IMMERSIVE_DARK_MODE = 20).</summary>
+    public static void SetDarkTitleBar(IntPtr hwnd, bool dark) {
+        try { int v = dark ? 1 : 0; DwmSetWindowAttribute(hwnd, 20, ref v, 4); } catch {}
+    }
+
+    /// <summary>Try Mica backdrop (DWMWA_SYSTEMBACKDROP_TYPE = 38, Windows 11 22H2+).</summary>
+    public static bool TryMica(IntPtr hwnd) {
+        try { int v = 2; DwmSetWindowAttribute(hwnd, 38, ref v, 4); return true; } catch { return false; }
+    }
+
+    /// <summary>Try legacy Mica (attr 1029, Windows 11 21H2).</summary>
+    public static bool TryMicaLegacy(IntPtr hwnd) {
+        try { int v = 1; DwmSetWindowAttribute(hwnd, 1029, ref v, 4); return true; } catch { return false; }
+    }
+
+    // ── SetWindowCompositionAttribute (Acrylic blur, Windows 10/11) ──────────
+    [StructLayout(LayoutKind.Sequential)]
+    private struct AccentPolicy {
+        public int AccentState;   // 4 = ACCENT_ENABLE_ACRYLICBLURBEHIND
+        public int AccentFlags;
+        public int GradientColor; // AABBGGRR
+        public int AnimationId;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WINCOMPATTRDATA {
+        public int Attribute;  // 19 = WCA_ACCENT_POLICY
+        public IntPtr PData;
+        public int SizeOfData;
+    }
+
+    [DllImport("user32.dll")]
+    private static extern int SetWindowCompositionAttribute(IntPtr hwnd, ref WINCOMPATTRDATA data);
+
+    /// <summary>Try Windows 10/11 Acrylic blur-behind.</summary>
+    public static bool TryAcrylic(IntPtr hwnd, int gradientColorABGR) {
+        try {
+            var accent = new AccentPolicy { AccentState = 4, AccentFlags = 2, GradientColor = gradientColorABGR };
+            int sz = Marshal.SizeOf(typeof(AccentPolicy));
+            IntPtr ptr = Marshal.AllocHGlobal(sz);
+            try {
+                Marshal.StructureToPtr(accent, ptr, false);
+                var data = new WINCOMPATTRDATA { Attribute = 19, PData = ptr, SizeOfData = sz };
+                SetWindowCompositionAttribute(hwnd, ref data);
+            } finally { Marshal.FreeHGlobal(ptr); }
+            return true;
+        } catch { return false; }
+    }
+
+    /// <summary>Disable acrylic (ACCENT_DISABLED = 0).</summary>
+    public static void DisableComposition(IntPtr hwnd) {
+        try {
+            var accent = new AccentPolicy { AccentState = 0 };
+            int sz = Marshal.SizeOf(typeof(AccentPolicy));
+            IntPtr ptr = Marshal.AllocHGlobal(sz);
+            try {
+                Marshal.StructureToPtr(accent, ptr, false);
+                var data = new WINCOMPATTRDATA { Attribute = 19, PData = ptr, SizeOfData = sz };
+                SetWindowCompositionAttribute(hwnd, ref data);
+            } finally { Marshal.FreeHGlobal(ptr); }
+        } catch {}
+    }
+}
+'@ -ErrorAction SilentlyContinue
+
+# ---------------------------------------------------------------------------
+# Windows theme helpers
+# ---------------------------------------------------------------------------
+
+function Get-WinAccentColor {
+    <#  Reads the user's Windows accent color from the DWM registry key.
+        Returns a System.Windows.Media.Color.
+        Falls back to Windows default blue on any error.  #>
+    try {
+        $raw = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\DWM' `
+                    -Name AccentColor -ErrorAction Stop).AccentColor
+        # Registry stores as ABGR (little-endian DWORD)
+        $r = [byte]($raw -band 0xFF)
+        $g = [byte](($raw -shr  8) -band 0xFF)
+        $b = [byte](($raw -shr 16) -band 0xFF)
+        return [System.Windows.Media.Color]::FromRgb($r, $g, $b)
+    } catch {
+        return [System.Windows.Media.Color]::FromRgb(0, 120, 212)
+    }
+}
+
+function Get-WinIsDarkMode {
+    <#  Returns $true when the Windows Apps dark theme is active.  #>
+    try {
+        $v = (Get-ItemProperty `
+            'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' `
+            -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme
+        return ($v -eq 0)
+    } catch { return $false }
+}
+
+function Get-ColorLuminance {
+    param([System.Windows.Media.Color]$c)
+    # Relative luminance (sRGB, simplified)
+    return (0.299 * $c.R + 0.587 * $c.G + 0.114 * $c.B) / 255.0
+}
+
+function Get-ScaledColor {
+    param([System.Windows.Media.Color]$c, [double]$factor)
+    return [System.Windows.Media.Color]::FromRgb(
+        [byte][Math]::Min(255, [Math]::Max(0, [Math]::Round($c.R * $factor))),
+        [byte][Math]::Min(255, [Math]::Max(0, [Math]::Round($c.G * $factor))),
+        [byte][Math]::Min(255, [Math]::Max(0, [Math]::Round($c.B * $factor)))
+    )
+}
+
+function New-FrozenBrush {
+    param([System.Windows.Media.Color]$c)
+    $b = New-Object System.Windows.Media.SolidColorBrush $c
+    $b.Freeze()
+    return $b
+}
+
+# Read user settings once at startup
+$script:AccentColor  = Get-WinAccentColor
+$script:IsDarkMode   = Get-WinIsDarkMode
+
+# Derived accent shades
+$script:AccentHover   = Get-ScaledColor $script:AccentColor 0.82
+$script:AccentPressed = Get-ScaledColor $script:AccentColor 0.65
+$script:AccentDisabled = Get-ScaledColor $script:AccentColor 1.35   # lighter
+
+# Accent button text: white on dark accent, near-black on light accent
+$script:AccentTextColor = if ((Get-ColorLuminance $script:AccentColor) -lt 0.5) {
+    [System.Windows.Media.Color]::FromRgb(255, 255, 255)
+} else {
+    [System.Windows.Media.Color]::FromRgb(20, 20, 20)
+}
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Project helpers
+# ─────────────────────────────────────────────────────────────────────────────
+
 $root       = Split-Path -Parent $MyInvocation.MyCommand.Path
 $enginePath = Join-Path $root 'Invoke-WinDeepDebloat.ps1'
 
 if (-not (Test-Path $enginePath)) {
     throw "Missing engine script: $enginePath"
 }
-
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
 
 function Import-CanaryJson {
     param([string]$Path)
@@ -61,15 +209,15 @@ function Get-StatusColor {
 function New-CanaryCheckBox {
     param(
         [string]$Content,
-        [bool]$Checked    = $false,
-        [string]$ToolTip  = '',
-        [string]$Status   = ''
+        [bool]$Checked   = $false,
+        [string]$ToolTip = '',
+        [string]$Status  = ''
     )
 
     $box = New-Object System.Windows.Controls.CheckBox
-    $box.IsChecked              = $Checked
-    $box.Margin                 = [System.Windows.Thickness]::new(0, 0, 20, 10)
-    $box.MinHeight              = 28
+    $box.IsChecked                = $Checked
+    $box.Margin                   = [System.Windows.Thickness]::new(0, 0, 20, 10)
+    $box.MinHeight                = 28
     $box.VerticalContentAlignment = [System.Windows.VerticalAlignment]::Center
     if ($ToolTip) { $box.ToolTip = $ToolTip }
 
@@ -89,11 +237,11 @@ function New-CanaryCheckBox {
         $badge.Background   = [System.Windows.Media.BrushConverter]::new().ConvertFrom($color)
         $badge.VerticalAlignment = [System.Windows.VerticalAlignment]::Center
 
-        $badgeText             = New-Object System.Windows.Controls.TextBlock
-        $badgeText.Text        = $Status
-        $badgeText.FontSize    = 10
-        $badgeText.FontWeight  = [System.Windows.FontWeights]::SemiBold
-        $badgeText.Foreground  = [System.Windows.Media.Brushes]::White
+        $badgeText            = New-Object System.Windows.Controls.TextBlock
+        $badgeText.Text       = $Status
+        $badgeText.FontSize   = 10
+        $badgeText.FontWeight = [System.Windows.FontWeights]::SemiBold
+        $badgeText.Foreground = [System.Windows.Media.Brushes]::White
 
         $badge.Child = $badgeText
         $panel.Children.Add($label) | Out-Null
@@ -118,13 +266,13 @@ function Join-CanaryArgs {
 # Load config
 # ---------------------------------------------------------------------------
 
-$actions        = Import-CanaryJson (Join-Path $root 'config/actions.json')
+$actions         = Import-CanaryJson (Join-Path $root 'config/actions.json')
 $importedActions = Import-CanaryJson (Join-Path $root 'config/actions.win11debloat.json')
-$features       = Import-CanaryJson (Join-Path $root 'config/features.win11debloat.json')
-$apps           = Import-CanaryJson (Join-Path $root 'config/apps.win11debloat.json')
-$browsers       = Import-CanaryJson (Join-Path $root 'config/browsers.json')
-$devApps        = Import-CanaryJson (Join-Path $root 'config/dev-apps.json')
-$statusConfig   = Import-CanaryJson (Join-Path $root 'config/feature-status.json')
+$features        = Import-CanaryJson (Join-Path $root 'config/features.win11debloat.json')
+$apps            = Import-CanaryJson (Join-Path $root 'config/apps.win11debloat.json')
+$browsers        = Import-CanaryJson (Join-Path $root 'config/browsers.json')
+$devApps         = Import-CanaryJson (Join-Path $root 'config/dev-apps.json')
+$statusConfig    = Import-CanaryJson (Join-Path $root 'config/feature-status.json')
 
 $nativeActionCount   = @($actions.actions).Count
 $importedActionCount = @($importedActions.actions).Count
@@ -132,7 +280,7 @@ $featureCount        = @($features.features).Count
 $appCount            = @($apps.apps).Count
 
 # ---------------------------------------------------------------------------
-# XAML — polished Windows-native UI
+# XAML — all accent colours are DynamicResource so they update from code
 # ---------------------------------------------------------------------------
 
 $xaml = @'
@@ -141,37 +289,43 @@ $xaml = @'
         Title="Windows Debloated Canary"
         Width="1160" Height="820" MinWidth="980" MinHeight="660"
         WindowStartupLocation="CenterScreen"
-        Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"
         FontFamily="Segoe UI" FontSize="13"
-        UseLayoutRounding="True" SnapsToDevicePixels="True">
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}">
+
+  <!-- WindowChrome: lets us darken the title bar and request Mica later in code
+       while keeping native close/min/max buttons and resize behaviour. -->
+  <WindowChrome.WindowChrome>
+    <WindowChrome ResizeBorderThickness="4"
+                  CaptionHeight="0"
+                  GlassFrameThickness="0"
+                  UseAeroCaptionButtons="True"/>
+  </WindowChrome.WindowChrome>
 
   <Window.Resources>
 
-    <!-- Accent brushes -->
-    <SolidColorBrush x:Key="Accent"        Color="#0078D4"/>
-    <SolidColorBrush x:Key="AccentHover"   Color="#106EBE"/>
-    <SolidColorBrush x:Key="AccentPressed" Color="#005A9E"/>
+    <!-- ── Accent (overridden in code from DWM registry) ─────────────────── -->
+    <SolidColorBrush x:Key="AccentBrush"         Color="#0078D4"/>
+    <SolidColorBrush x:Key="AccentHoverBrush"    Color="#106EBE"/>
+    <SolidColorBrush x:Key="AccentPressedBrush"  Color="#005A9E"/>
+    <SolidColorBrush x:Key="AccentDisabledBrush" Color="#A8CEED"/>
+    <SolidColorBrush x:Key="AccentTextBrush"     Color="White"/>
 
-    <!-- Status-badge brushes (also referenced from code) -->
-    <SolidColorBrush x:Key="StableColor"     Color="#16a34a"/>
-    <SolidColorBrush x:Key="BetaColor"       Color="#d97706"/>
-    <SolidColorBrush x:Key="AlphaColor"      Color="#dc2626"/>
-    <SolidColorBrush x:Key="UnreleasedColor" Color="#6b7280"/>
+    <!-- ── Console theme (kept fixed — terminal aesthetic) ───────────────── -->
+    <SolidColorBrush x:Key="ConsoleBg"     Color="#1a1b26"/>
+    <SolidColorBrush x:Key="ConsoleFg"     Color="#c0caf5"/>
+    <SolidColorBrush x:Key="ConsoleBorder" Color="#2a2b3d"/>
 
-    <!-- Console theme -->
-    <SolidColorBrush x:Key="ConsoleBg" Color="#1a1b26"/>
-    <SolidColorBrush x:Key="ConsoleFg" Color="#c0caf5"/>
-
-    <!-- Primary accent button -->
+    <!-- ── Primary accent button ─────────────────────────────────────────── -->
     <Style x:Key="PrimaryBtn" TargetType="Button">
-      <Setter Property="Background"   Value="#0078D4"/>
-      <Setter Property="Foreground"   Value="White"/>
+      <Setter Property="Background"      Value="{DynamicResource AccentBrush}"/>
+      <Setter Property="Foreground"      Value="{DynamicResource AccentTextBrush}"/>
       <Setter Property="BorderThickness" Value="0"/>
-      <Setter Property="Padding"      Value="16,0"/>
-      <Setter Property="Height"       Value="36"/>
-      <Setter Property="FontWeight"   Value="SemiBold"/>
-      <Setter Property="FontSize"     Value="13"/>
-      <Setter Property="Cursor"       Value="Hand"/>
+      <Setter Property="Padding"         Value="16,0"/>
+      <Setter Property="Height"          Value="36"/>
+      <Setter Property="FontWeight"      Value="SemiBold"/>
+      <Setter Property="FontSize"        Value="13"/>
+      <Setter Property="Cursor"          Value="Hand"/>
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
@@ -181,14 +335,17 @@ $xaml = @'
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="bd" Property="Background" Value="#106EBE"/>
+                <Setter TargetName="bd" Property="Background"
+                        Value="{DynamicResource AccentHoverBrush}"/>
               </Trigger>
               <Trigger Property="IsPressed" Value="True">
-                <Setter TargetName="bd" Property="Background" Value="#005A9E"/>
+                <Setter TargetName="bd" Property="Background"
+                        Value="{DynamicResource AccentPressedBrush}"/>
               </Trigger>
               <Trigger Property="IsEnabled" Value="False">
-                <Setter TargetName="bd" Property="Background" Value="#A8CEED"/>
-                <Setter TargetName="bd" Property="Opacity" Value="0.65"/>
+                <Setter TargetName="bd" Property="Background"
+                        Value="{DynamicResource AccentDisabledBrush}"/>
+                <Setter TargetName="bd" Property="Opacity" Value="0.6"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -196,11 +353,14 @@ $xaml = @'
       </Setter>
     </Style>
 
-    <!-- Secondary button -->
+    <!-- ── Secondary button — system colours, adapts to light/dark mode ──── -->
     <Style x:Key="SecondBtn" TargetType="Button">
-      <Setter Property="Background"      Value="Transparent"/>
-      <Setter Property="Foreground"      Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
-      <Setter Property="BorderBrush"     Value="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}"/>
+      <Setter Property="Background"
+              Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"/>
+      <Setter Property="Foreground"
+              Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+      <Setter Property="BorderBrush"
+              Value="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}"/>
       <Setter Property="BorderThickness" Value="1"/>
       <Setter Property="Padding"         Value="14,0"/>
       <Setter Property="Height"          Value="36"/>
@@ -231,13 +391,13 @@ $xaml = @'
       </Setter>
     </Style>
 
-    <!-- Danger/apply button -->
+    <!-- ── Danger button (Apply elevated) — accent border, system bg ─────── -->
     <Style x:Key="DangerBtn" TargetType="Button" BasedOn="{StaticResource SecondBtn}">
-      <Setter Property="BorderBrush" Value="#dc2626"/>
-      <Setter Property="Foreground"  Value="#dc2626"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+      <Setter Property="Foreground"  Value="{DynamicResource AccentBrush}"/>
     </Style>
 
-    <!-- GroupBox header text -->
+    <!-- ── GroupBox shared style ──────────────────────────────────────────── -->
     <Style TargetType="GroupBox">
       <Setter Property="Padding" Value="12,8,12,12"/>
       <Setter Property="Margin"  Value="0,0,0,12"/>
@@ -245,10 +405,11 @@ $xaml = @'
 
   </Window.Resources>
 
-  <DockPanel LastChildFill="True">
+  <DockPanel x:Name="MainPanel" LastChildFill="True">
 
-    <!-- ═══════════════════════════════════ HEADER ═══════════════════════════════════ -->
-    <Border DockPanel.Dock="Top" Padding="20,16" BorderThickness="0,0,0,1"
+    <!-- ═══════════════════════════════════════ HEADER ══════════════════════ -->
+    <Border x:Name="HeaderBorder"
+            DockPanel.Dock="Top" Padding="20,15" BorderThickness="0,0,0,1"
             BorderBrush="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}"
             Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}">
       <Grid>
@@ -258,11 +419,14 @@ $xaml = @'
           <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <!-- App icon tile -->
-        <Border Width="46" Height="46" CornerRadius="10" Background="#0078D4"
+        <!-- App icon — filled with the user's accent colour -->
+        <Border x:Name="AppIconBorder"
+                Width="46" Height="46" CornerRadius="10"
+                Background="{DynamicResource AccentBrush}"
                 Margin="0,0,16,0" VerticalAlignment="Center">
-          <TextBlock Text="&#x229E;" FontSize="22" Foreground="White"
+          <TextBlock Text="&#x229E;" FontSize="22"
                      FontFamily="Segoe UI Symbol"
+                     Foreground="{DynamicResource AccentTextBrush}"
                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Border>
 
@@ -272,10 +436,14 @@ $xaml = @'
             <TextBlock Text="Windows Debloated Canary" FontSize="20" FontWeight="SemiBold"
                        Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
                        VerticalAlignment="Center"/>
-            <Border Margin="10,0,0,0" CornerRadius="10" Padding="8,2"
-                    Background="#0078D4" VerticalAlignment="Center">
-              <TextBlock Text="v0.1.1" FontSize="10" FontWeight="Bold" Foreground="White"/>
+            <!-- Version badge uses accent colour -->
+            <Border x:Name="VersionBadge"
+                    Margin="10,0,0,0" CornerRadius="10" Padding="8,2"
+                    Background="{DynamicResource AccentBrush}" VerticalAlignment="Center">
+              <TextBlock Text="v0.1.1" FontSize="10" FontWeight="Bold"
+                         Foreground="{DynamicResource AccentTextBrush}"/>
             </Border>
+            <!-- Canary badge — amber, semantic warning colour -->
             <Border Margin="5,0,0,0" CornerRadius="10" Padding="8,2"
                     Background="#d97706" VerticalAlignment="Center">
               <TextBlock Text="CANARY" FontSize="10" FontWeight="Bold" Foreground="White"/>
@@ -296,8 +464,9 @@ $xaml = @'
       </Grid>
     </Border>
 
-    <!-- ════════════════════════════════ ACTION BAR ══════════════════════════════════ -->
-    <Border DockPanel.Dock="Bottom" Padding="18,10" BorderThickness="0,1,0,0"
+    <!-- ════════════════════════════════════ ACTION BAR ═════════════════════ -->
+    <Border x:Name="FooterBorder"
+            DockPanel.Dock="Bottom" Padding="18,10" BorderThickness="0,1,0,0"
             BorderBrush="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}"
             Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}">
       <Grid>
@@ -306,12 +475,12 @@ $xaml = @'
           <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Status indicator -->
+        <!-- Live status dot + message -->
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
           <Ellipse x:Name="StatusDot" Width="9" Height="9" Fill="#16a34a"
                    Margin="0,0,9,0" VerticalAlignment="Center"/>
           <TextBlock x:Name="OutputBox" FontSize="12" TextWrapping="Wrap"
-                     VerticalAlignment="Center" MaxWidth="620"
+                     VerticalAlignment="Center" MaxWidth="580"
                      Foreground="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
                      Text="Ready — run a dry-run preview before applying any changes."/>
         </StackPanel>
@@ -334,10 +503,10 @@ $xaml = @'
       </Grid>
     </Border>
 
-    <!-- ═══════════════════════════════════ TABS ════════════════════════════════════ -->
+    <!-- ═══════════════════════════════════════ TABS ════════════════════════ -->
     <TabControl x:Name="MainTabs" Margin="14,14,14,14" FontSize="13">
 
-      <!-- ─────────────────────────── RUN TAB ──────────────────────────── -->
+      <!-- ─────────────────────────────── RUN ─────────────────────────────── -->
       <TabItem>
         <TabItem.Header>
           <TextBlock Text="  Run  " FontSize="13" Padding="4,2"/>
@@ -349,7 +518,7 @@ $xaml = @'
             <ColumnDefinition Width="*"/>
           </Grid.ColumnDefinitions>
 
-          <!-- LEFT: Profile / Browser / Command -->
+          <!-- LEFT: profile / browser / command -->
           <StackPanel Grid.Column="0" Margin="0,0,14,0">
 
             <GroupBox Padding="12,8,12,12" Margin="0,0,0,12">
@@ -361,7 +530,7 @@ $xaml = @'
                            Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
                            Text="Choose a preset before picking optional features."/>
                 <ComboBox x:Name="ProfileCombo" Height="30">
-                  <ComboBoxItem Content="Balanced"   IsSelected="True"/>
+                  <ComboBoxItem Content="Balanced"  IsSelected="True"/>
                   <ComboBoxItem Content="Privacy"/>
                   <ComboBoxItem Content="Gaming"/>
                   <ComboBoxItem Content="MaxSpace"/>
@@ -386,20 +555,23 @@ $xaml = @'
               <GroupBox.Header>
                 <TextBlock Text="Generated command" FontWeight="SemiBold" FontSize="12"/>
               </GroupBox.Header>
-              <Border CornerRadius="5" Background="#1a1b26"
-                      BorderBrush="#2a2b3d" BorderThickness="1">
+              <Border CornerRadius="5"
+                      Background="{DynamicResource ConsoleBg}"
+                      BorderBrush="{DynamicResource ConsoleBorder}"
+                      BorderThickness="1">
                 <TextBox x:Name="CommandBox"
                          Height="190" Padding="10" IsReadOnly="True"
                          TextWrapping="Wrap" AcceptsReturn="True"
                          FontFamily="Cascadia Code, Consolas, Courier New" FontSize="11"
-                         Foreground="#c0caf5" Background="Transparent"
-                         BorderThickness="0" CaretBrush="#c0caf5"
+                         Foreground="{DynamicResource ConsoleFg}"
+                         Background="Transparent" BorderThickness="0"
+                         CaretBrush="{DynamicResource ConsoleFg}"
                          VerticalScrollBarVisibility="Auto"/>
               </Border>
             </GroupBox>
           </StackPanel>
 
-          <!-- RIGHT: Option panels -->
+          <!-- RIGHT: options -->
           <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
             <StackPanel>
 
@@ -460,7 +632,7 @@ $xaml = @'
         </Grid>
       </TabItem>
 
-      <!-- ──────────────────────── FEATURE STATUS TAB ──────────────────── -->
+      <!-- ──────────────────────────── FEATURE STATUS ─────────────────────── -->
       <TabItem>
         <TabItem.Header>
           <TextBlock Text="  Feature Status  " FontSize="13" Padding="4,2"/>
@@ -480,7 +652,7 @@ $xaml = @'
             <ListView.View>
               <GridView>
 
-                <!-- Colored status badge column -->
+                <!-- Colour-coded status badge (DataTriggers = no code-behind needed) -->
                 <GridViewColumn Header="Status" Width="110">
                   <GridViewColumn.CellTemplate>
                     <DataTemplate>
@@ -516,7 +688,7 @@ $xaml = @'
         </Grid>
       </TabItem>
 
-      <!-- ─────────────────────────── SAFETY NOTES TAB ─────────────────── -->
+      <!-- ──────────────────────────── SAFETY NOTES ───────────────────────── -->
       <TabItem>
         <TabItem.Header>
           <TextBlock Text="  Safety Notes  " FontSize="13" Padding="4,2"/>
@@ -525,7 +697,7 @@ $xaml = @'
         <ScrollViewer VerticalScrollBarVisibility="Auto">
           <StackPanel Margin="16" MaxWidth="900">
 
-            <!-- Warning banner -->
+            <!-- Left-border warning banner — system info brush, no hardcoded bg -->
             <Border BorderBrush="#d97706" BorderThickness="3,0,0,0"
                     CornerRadius="0,4,4,0" Padding="14,12" Margin="0,0,0,22"
                     Background="{DynamicResource {x:Static SystemColors.InfoBrushKey}}">
@@ -537,25 +709,25 @@ $xaml = @'
               </StackPanel>
             </Border>
 
-            <TextBlock Text="Before applying" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <TextBlock Text="Before applying"          FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
             <TextBlock FontSize="12" Margin="0,0,0,20" TextWrapping="Wrap"
                        Text="Click Preview dry run first — it writes a JSON action plan without changing Windows. Keep restore points enabled for apply runs. Review Alpha/Beta switches before using them on a daily machine."/>
 
-            <TextBlock Text="Rollback expectations" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <TextBlock Text="Rollback expectations"    FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
             <TextBlock FontSize="12" Margin="0,0,0,20" TextWrapping="Wrap"
-                       Text="Registry, service, scheduled task, optional feature, browser policy, and Git config changes capture rollback data where possible. Removed apps and Windows-protected defaults require manual reinstall or Settings confirmation."/>
+                       Text="Registry, service, scheduled task, optional feature, browser policy, and Git config changes capture rollback data. Removed apps and Windows-protected defaults require manual reinstall or Settings confirmation."/>
 
-            <TextBlock Text="Browser defaults" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <TextBlock Text="Browser defaults"         FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
             <TextBlock FontSize="12" Margin="0,0,0,20" TextWrapping="Wrap"
                        Text="Windows protects per-user default browser changes with hash validation. This tool installs the selected browser via WinGet and imports new-user associations. Current users still confirm in Settings > Apps > Default apps."/>
 
             <TextBlock Text="Native Windows appearance" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
             <TextBlock FontSize="12" Margin="0,0,0,20" TextWrapping="Wrap"
-                       Text="The GUI uses standard WPF controls, system colors, Segoe UI, keyboard focus behavior, and the normal Windows title bar so it follows the host Windows 10/11 light or dark theme."/>
+                       Text="The GUI reads your Windows accent colour and dark/light mode from the system at launch. Buttons, icon tiles, and version badges all use your actual accent colour. All other colours follow SystemColors so the window follows your Windows theme."/>
 
-            <TextBlock Text="Protected components" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <TextBlock Text="Protected components"     FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
             <TextBlock FontSize="12" TextWrapping="Wrap"
-                       Text="Defender, firewall, Windows Update, Store/WinGet, BITS, activation, recovery, drivers, networking, audio, input, Bluetooth, biometrics, printing, and hardware utilities are always protected from modification."/>
+                       Text="Defender, firewall, Windows Update, Store/WinGet, BITS, activation, recovery, drivers, networking, audio, input, Bluetooth, biometrics, printing, and hardware utilities are always protected."/>
 
           </StackPanel>
         </ScrollViewer>
@@ -573,12 +745,27 @@ $xaml = @'
 $reader = New-Object System.Xml.XmlNodeReader ([xml]$xaml)
 $window = [Windows.Markup.XamlReader]::Load($reader)
 
+# ── Override accent resources with values read from the user's Windows theme ─
+
+$window.Resources['AccentBrush']         = New-FrozenBrush $script:AccentColor
+$window.Resources['AccentHoverBrush']    = New-FrozenBrush $script:AccentHover
+$window.Resources['AccentPressedBrush']  = New-FrozenBrush $script:AccentPressed
+$window.Resources['AccentDisabledBrush'] = New-FrozenBrush $script:AccentDisabled
+$window.Resources['AccentTextBrush']     = New-FrozenBrush $script:AccentTextColor
+
+# ---------------------------------------------------------------------------
+# Named element references
+# ---------------------------------------------------------------------------
+
 $profileCombo      = $window.FindName('ProfileCombo')
 $browserCombo      = $window.FindName('BrowserCombo')
 $browserStatusText = $window.FindName('BrowserStatusText')
 $statsText         = $window.FindName('StatsText')
 $outputBox         = $window.FindName('OutputBox')
 $statusDot         = $window.FindName('StatusDot')
+$headerBorder      = $window.FindName('HeaderBorder')
+$footerBorder      = $window.FindName('FooterBorder')
+$mainPanel         = $window.FindName('MainPanel')
 $corePanel         = $window.FindName('CorePanel')
 $riskPanel         = $window.FindName('RiskPanel')
 $categoryPanel     = $window.FindName('CategoryPanel')
@@ -591,13 +778,41 @@ $docsButton        = $window.FindName('DocsButton')
 $featureStatusList = $window.FindName('FeatureStatusList')
 
 # ---------------------------------------------------------------------------
+# DWM integration — runs after Win32 window handle exists
+# ---------------------------------------------------------------------------
+
+$window.Add_SourceInitialized({
+    try {
+        $source = [System.Windows.Interop.HwndSource]::FromVisual($window)
+        $hwnd   = $source.Handle
+
+        # 1. Dark title bar follows the user's Windows Apps theme
+        [WinNative]::SetDarkTitleBar($hwnd, $script:IsDarkMode)
+
+        # 2. Try Mica (Windows 11 22H2+), then legacy Mica (21H2),
+        #    then Acrylic blur (Windows 10 / older 11) as a fallback.
+        $micaOk = [WinNative]::TryMica($hwnd) -or [WinNative]::TryMicaLegacy($hwnd)
+
+        if (-not $micaOk) {
+            # Acrylic tint: 60% opacity version of the accent colour
+            $c = $script:AccentColor
+            $tintA = [byte]150
+            $gradientABGR = ($tintA -shl 24) -bor ($c.B -shl 16) -bor ($c.G -shl 8) -bor $c.R
+            [WinNative]::TryAcrylic($hwnd, [int]$gradientABGR) | Out-Null
+        }
+    } catch {
+        # DWM calls are best-effort; any failure leaves a standard window
+    }
+})
+
+# ---------------------------------------------------------------------------
 # Status helpers
 # ---------------------------------------------------------------------------
 
 function Set-CanaryStatus {
-    param([string]$Message, [string]$Color = '#16a34a')
-    $outputBox.Text      = $Message
-    $statusDot.Fill      = [System.Windows.Media.BrushConverter]::new().ConvertFrom($Color)
+    param([string]$Message, [string]$DotColor = '#16a34a')
+    $outputBox.Text = $Message
+    $statusDot.Fill = [System.Windows.Media.BrushConverter]::new().ConvertFrom($DotColor)
 }
 
 # ---------------------------------------------------------------------------
@@ -624,7 +839,7 @@ foreach ($feature in @($statusConfig.features | Sort-Object status, area, name))
 # ---------------------------------------------------------------------------
 
 foreach ($browser in @($browsers.browsers)) {
-    $status = Get-CanaryStatus -StatusConfig $statusConfig -Id 'browser.replacement' -Fallback 'Beta'
+    $status          = Get-CanaryStatus -StatusConfig $statusConfig -Id 'browser.replacement' -Fallback 'Beta'
     $item            = New-Object System.Windows.Controls.ComboBoxItem
     $item.Content    = "$($browser.name)  [$($browser.id)]  — $status"
     $item.Tag        = $browser.id
@@ -641,12 +856,12 @@ $state = @{}
 
 # Core options
 foreach ($item in @(
-    @{ Key = 'RunDefaults';          Label = 'Run balanced defaults';     Checked = $true;  Status = 'Stable'; Tip = 'Use the Balanced profile and imported Win11Debloat defaults.' },
-    @{ Key = 'RestorePoint';         Label = 'Create restore point';      Checked = $true;  Status = 'Stable'; Tip = 'Ask Windows to create a restore point before changes.' },
-    @{ Key = 'DisableEdgeBackground';Label = 'Quiet Edge background';     Checked = $true;  Status = 'Beta';   Tip = 'Disable Edge startup boost and background mode.' },
-    @{ Key = 'DisableEdgePrompts';   Label = 'Reduce Edge prompts';       Checked = $true;  Status = 'Beta';   Tip = 'Reduce first-run and default-browser prompts.' },
-    @{ Key = 'RemoveEdgeShortcut';   Label = 'Remove Edge shortcut';      Checked = $false; Status = 'Beta';   Tip = 'Remove Edge desktop shortcuts when found.' },
-    @{ Key = 'SetDefaultBrowser';    Label = 'Default app association';   Checked = $false; Status = 'Beta';   Tip = 'Import default-app associations for new users; current users still confirm in Settings.' }
+    @{ Key='RunDefaults';           Label='Run balanced defaults';    Checked=$true;  Status='Stable'; Tip='Use the Balanced profile and imported Win11Debloat defaults.' },
+    @{ Key='RestorePoint';          Label='Create restore point';     Checked=$true;  Status='Stable'; Tip='Ask Windows to create a restore point before changes.' },
+    @{ Key='DisableEdgeBackground'; Label='Quiet Edge background';    Checked=$true;  Status='Beta';   Tip='Disable Edge startup boost and background mode.' },
+    @{ Key='DisableEdgePrompts';    Label='Reduce Edge prompts';      Checked=$true;  Status='Beta';   Tip='Reduce first-run and default-browser prompts.' },
+    @{ Key='RemoveEdgeShortcut';    Label='Remove Edge shortcut';     Checked=$false; Status='Beta';   Tip='Remove Edge desktop shortcuts when found.' },
+    @{ Key='SetDefaultBrowser';     Label='Default app association';  Checked=$false; Status='Beta';   Tip='Import default-app associations for new users; current users still confirm in Settings.' }
 )) {
     $box = New-CanaryCheckBox -Content $item.Label -Checked $item.Checked -Status $item.Status -ToolTip $item.Tip
     $state[$item.Key] = $box
@@ -655,12 +870,12 @@ foreach ($item in @(
 
 # Risk-gated options
 foreach ($item in @(
-    @{ Key = 'RemoveWingetBloat';              Label = 'Remove WinGet bloat';        Checked = $false; Status = 'Alpha' },
-    @{ Key = 'DisableHibernation';             Label = 'Disable hibernation';        Checked = $false; Status = 'Alpha' },
-    @{ Key = 'DisableReservedStorage';         Label = 'Disable reserved storage';   Checked = $false; Status = 'Alpha' },
-    @{ Key = 'CleanupPreviousWindowsInstall';  Label = 'Clean Windows.old';          Checked = $false; Status = 'Alpha' },
-    @{ Key = 'EnableSandbox';                  Label = 'Enable Windows Sandbox';     Checked = $false; Status = 'Beta'  },
-    @{ Key = 'EnableWSL';                      Label = 'Enable WSL';                 Checked = $false; Status = 'Beta'  }
+    @{ Key='RemoveWingetBloat';             Label='Remove WinGet bloat';       Checked=$false; Status='Alpha' },
+    @{ Key='DisableHibernation';            Label='Disable hibernation';       Checked=$false; Status='Alpha' },
+    @{ Key='DisableReservedStorage';        Label='Disable reserved storage';  Checked=$false; Status='Alpha' },
+    @{ Key='CleanupPreviousWindowsInstall'; Label='Clean Windows.old';         Checked=$false; Status='Alpha' },
+    @{ Key='EnableSandbox';                 Label='Enable Windows Sandbox';    Checked=$false; Status='Beta'  },
+    @{ Key='EnableWSL';                     Label='Enable WSL';                Checked=$false; Status='Beta'  }
 )) {
     $box = New-CanaryCheckBox -Content $item.Label -Checked $item.Checked -Status $item.Status
     $state[$item.Key] = $box
@@ -669,23 +884,23 @@ foreach ($item in @(
 
 # Category checkboxes
 $categoryStatus = @{
-    Apps          = 'Beta'; Privacy     = 'Beta'; AI           = 'Beta'
-    System        = 'Beta'; WindowsUpdate = 'Beta'; Appearance = 'Beta'
-    StartSearch   = 'Beta'; Taskbar     = 'Beta'; FileExplorer = 'Beta'
-    Multitasking  = 'Beta'; Browsers    = 'Beta'; Cleanup      = 'Stable'
-    Startup       = 'Beta'; Git         = 'Stable'
+    Apps='Beta'; Privacy='Beta'; AI='Beta'; System='Beta'; WindowsUpdate='Beta'
+    Appearance='Beta'; StartSearch='Beta'; Taskbar='Beta'; FileExplorer='Beta'
+    Multitasking='Beta'; Browsers='Beta'; Cleanup='Stable'; Startup='Beta'; Git='Stable'
 }
 
-foreach ($category in @('Apps','Privacy','AI','System','WindowsUpdate','Appearance','StartSearch','Taskbar','FileExplorer','Multitasking','Browsers','Cleanup','Startup','Git')) {
-    $s   = if ($categoryStatus.ContainsKey($category)) { $categoryStatus[$category] } else { 'Beta' }
-    $box = New-CanaryCheckBox -Content $category -Checked $false -Status $s
-    $state["Category.$category"] = $box
+foreach ($cat in @('Apps','Privacy','AI','System','WindowsUpdate','Appearance',
+                    'StartSearch','Taskbar','FileExplorer','Multitasking',
+                    'Browsers','Cleanup','Startup','Git')) {
+    $s   = if ($categoryStatus.ContainsKey($cat)) { $categoryStatus[$cat] } else { 'Beta' }
+    $box = New-CanaryCheckBox -Content $cat -Checked $false -Status $s
+    $state["Category.$cat"] = $box
     $categoryPanel.Children.Add($box) | Out-Null
 }
 
 # Developer app checkboxes
 foreach ($app in @($devApps.apps)) {
-    $s = if ($app.installType -eq 'manual') { 'Unreleased' } else { [string]$statusConfig.defaults.developerApps }
+    $s   = if ($app.installType -eq 'manual') { 'Unreleased' } else { [string]$statusConfig.defaults.developerApps }
     $box = New-CanaryCheckBox -Content $app.name -Checked ([bool]$app.defaultSelected) -Status $s -ToolTip $app.description
     if ($app.installType -eq 'manual') {
         $box.IsChecked = $false
@@ -707,9 +922,9 @@ function Get-CanaryCommandArgs {
     $list.Add('-Profile') | Out-Null
     $list.Add([string]$selectedProfile) | Out-Null
 
-    foreach ($key in @('RunDefaults','RestorePoint','RemoveEdgeShortcut','DisableEdgeBackground',
-                        'DisableEdgePrompts','SetDefaultBrowser','RemoveWingetBloat',
-                        'DisableHibernation','DisableReservedStorage',
+    foreach ($key in @('RunDefaults','RestorePoint','RemoveEdgeShortcut',
+                        'DisableEdgeBackground','DisableEdgePrompts','SetDefaultBrowser',
+                        'RemoveWingetBloat','DisableHibernation','DisableReservedStorage',
                         'CleanupPreviousWindowsInstall','EnableSandbox','EnableWSL')) {
         if ($state[$key].IsChecked) { $list.Add("-$key") | Out-Null }
     }
@@ -724,11 +939,11 @@ function Get-CanaryCommandArgs {
         $list.Add(($categories -join ',')) | Out-Null
     }
 
-    $selectedBrowser = [System.Windows.Controls.ComboBoxItem]$browserCombo.SelectedItem
-    if ($selectedBrowser -and $selectedBrowser.Tag -and $selectedBrowser.Tag -ne 'none') {
+    $sel = [System.Windows.Controls.ComboBoxItem]$browserCombo.SelectedItem
+    if ($sel -and $sel.Tag -and $sel.Tag -ne 'none') {
         $list.Add('-OfferBrowserReplacement') | Out-Null
         $list.Add('-PreferredBrowser')        | Out-Null
-        $list.Add([string]$selectedBrowser.Tag) | Out-Null
+        $list.Add([string]$sel.Tag)           | Out-Null
     }
 
     $selectedDevApps = foreach ($app in @($devApps.apps)) {
@@ -781,7 +996,7 @@ $previewButton.Add_Click({
         Set-CanaryStatus 'Running dry-run preview...' '#d97706'
         $proc = Start-Process powershell.exe -ArgumentList $parts -Wait -PassThru -WindowStyle Hidden
         if ($proc.ExitCode -eq 0) {
-            Set-CanaryStatus "Dry run complete. Report saved to: $previewPath" '#16a34a'
+            Set-CanaryStatus "Dry run complete. Report: $previewPath" '#16a34a'
         } else {
             Set-CanaryStatus "Dry run finished with exit code $($proc.ExitCode). Check: $previewPath" '#dc2626'
         }
