@@ -4,3 +4,8 @@ dry-run.json
 run-*.json
 failed-*.json
 .DS_Store
+
+# Next.js website
+web/.next/
+web/node_modules/
+web/.env*.local
