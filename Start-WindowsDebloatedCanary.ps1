@@ -601,16 +601,21 @@ $xaml = @'
               </StackPanel>
             </GroupBox>
             <GroupBox Margin="0,0,0,0">
-              <GroupBox.Header><TextBlock Text="Generated command" FontWeight="SemiBold" FontSize="12"/></GroupBox.Header>
-              <Border CornerRadius="5" Background="{DynamicResource ConsoleBg}"
-                      BorderBrush="{DynamicResource ConsoleBorder}" BorderThickness="1">
-                <TextBox x:Name="CommandBox" Height="194" Padding="10" IsReadOnly="True"
-                         TextWrapping="Wrap" AcceptsReturn="True"
-                         FontFamily="Cascadia Code, Consolas, Courier New" FontSize="11"
-                         Foreground="{DynamicResource ConsoleFg}" Background="Transparent"
-                         BorderThickness="0" CaretBrush="{DynamicResource ConsoleFg}"
-                         VerticalScrollBarVisibility="Auto"/>
-              </Border>
+              <GroupBox.Header><TextBlock Text="Dry-run preview command" FontWeight="SemiBold" FontSize="12"/></GroupBox.Header>
+              <StackPanel>
+                <Border CornerRadius="5" Background="{DynamicResource ConsoleBg}"
+                        BorderBrush="{DynamicResource ConsoleBorder}" BorderThickness="1">
+                  <TextBox x:Name="CommandBox" Height="160" Padding="10" IsReadOnly="True"
+                           TextWrapping="Wrap" AcceptsReturn="True"
+                           FontFamily="Cascadia Code, Consolas, Courier New" FontSize="11"
+                           Foreground="{DynamicResource ConsoleFg}" Background="Transparent"
+                           BorderThickness="0" CaretBrush="{DynamicResource ConsoleFg}"
+                           VerticalScrollBarVisibility="Auto"/>
+                </Border>
+                <TextBlock Margin="0,6,0,0" FontSize="11" TextWrapping="Wrap"
+                           Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"
+                           Text="&#x25B6; Preview runs this command exactly — no changes are made. &#x26A1; Apply builds the same command without -DryRunReport and launches it elevated via UAC."/>
+              </StackPanel>
             </GroupBox>
           </StackPanel>
           <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
@@ -1183,6 +1188,16 @@ $previewButton.Add_Click({
 })
 
 $applyButton.Add_Click({
+    $confirm = [System.Windows.MessageBox]::Show(
+        "This will launch an elevated PowerShell session and APPLY the selected debloat changes to Windows.`n`nHave you run a dry-run preview first and reviewed the output?`n`nSelect Yes to continue or No to cancel.",
+        'Apply changes — confirmation required',
+        [System.Windows.MessageBoxButton]::YesNo,
+        [System.Windows.MessageBoxImage]::Warning
+    )
+    if ($confirm -ne [System.Windows.MessageBoxResult]::Yes) {
+        Set-CanaryStatus 'Apply cancelled.' '#d97706'
+        return
+    }
     $parts = @('-NoExit','-ExecutionPolicy','Bypass','-File',$enginePath) + (Get-CanaryCommandArgs)
     Start-Process powershell.exe -ArgumentList $parts -Verb RunAs
     Set-CanaryStatus 'Launched elevated PowerShell for apply run.' (Get-HexColor $script:AccentColor)

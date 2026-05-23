@@ -323,6 +323,19 @@ To regenerate imported manifests from the local upstream snapshot:
 
 ---
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide: how to add a test feature, the Alpha → Beta → Stable lifecycle, PR requirements, and how to report bugs.
+
+| | |
+|---|---|
+| **Test feedback** | Open a [Canary test feedback](https://github.com/Mykola-08/windows-debloated-canary/issues/new?template=canary_test_feedback.yml) issue after testing an Alpha or Beta feature. |
+| **Bug reports** | Open a [Bug report](https://github.com/Mykola-08/windows-debloated-canary/issues/new?template=bug_report.yml) issue. Include the dry-run JSON if available. |
+| **Feature requests** | Open a [Feature request](https://github.com/Mykola-08/windows-debloated-canary/issues/new?template=feature_request.yml) issue. |
+| **Security issues** | Report privately via [GitHub Security Advisories](https://github.com/Mykola-08/windows-debloated-canary/security/advisories/new). |
+
+---
+
 <div align="center">
 
 MIT License · Built on [Win11Debloat](https://github.com/Raphire/Win11Debloat) · Windows 10 / 11

@@ -1,0 +1,86 @@
+name: Canary test feedback
+description: Report results from testing an Alpha or Beta feature on a real machine
+labels: ["canary-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Canary test feedback is how Alpha and Beta features get promoted to Stable. Thank you for testing.
+
+        Fill in as much detail as you can. Even "it worked fine" reports are useful — they build confidence for promotion.
+
+  - type: input
+    id: feature-id
+    attributes:
+      label: Feature or action ID tested
+      description: The `id` from `config/feature-status.json`, or the CLI flag / GUI option name
+      placeholder: "cleanup.storage-risk, DisableHibernation, MaxSpace profile, …"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: result
+    attributes:
+      label: Test result
+      options:
+        - "Worked as expected — no issues"
+        - "Worked with minor issues (see below)"
+        - "Partially worked — some parts failed"
+        - "Did not work — see details below"
+        - "Caused unexpected side effects"
+    validations:
+      required: true
+
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows version and build
+      description: Run `winver` — e.g. "Windows 11 23H2 Build 22631"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Windows edition
+      options:
+        - Home
+        - Pro
+        - Pro for Workstations
+        - Education
+        - Enterprise
+        - Other / unsure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: machine-type
+    attributes:
+      label: Machine type
+      options:
+        - Disposable VM (recommended for Alpha)
+        - Physical test machine (not daily driver)
+        - Daily driver (please note this)
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: Describe the outcome. Include error messages, rollback attempts, or unexpected behavior.
+    validations:
+      required: true
+
+  - type: textarea
+    id: dry-run
+    attributes:
+      label: Dry-run report excerpt (optional)
+      description: Paste the relevant section from the JSON dry-run report if available
+      render: json
+
+  - type: textarea
+    id: suggestions
+    attributes:
+      label: Suggestions for improvement
+      description: What would make this feature safer, clearer, or more useful?

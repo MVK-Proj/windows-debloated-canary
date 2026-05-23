@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: README and documentation
+    url: https://github.com/Mykola-08/windows-debloated-canary/blob/main/README.md
+    about: Quick start, CLI reference, profiles, safety notes, and rollback instructions.
+  - name: Upstream Win11Debloat
+    url: https://github.com/Raphire/Win11Debloat
+    about: If your question is about a setting imported from Win11Debloat, check the upstream wiki first.
