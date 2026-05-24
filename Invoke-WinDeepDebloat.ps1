@@ -46,6 +46,7 @@ param(
     [switch]$ApplyGitConfig,
     [switch]$ForceGitConfig,
     [switch]$OfferDevApps,
+    [switch]$InstallDevApps,
     [string[]]$DevApps = @(),
     [switch]$OfferBrowserReplacement,
     [string]$PreferredBrowser = 'chrome',
@@ -87,6 +88,7 @@ $script:Report = [ordered]@{
     Sysprep = [bool]$Sysprep
     TargetUser = $TargetUser
     OfferDevApps = [bool]$OfferDevApps
+    InstallDevApps = [bool]$InstallDevApps
     DevApps = $DevApps
     OfferBrowserReplacement = [bool]$OfferBrowserReplacement
     PreferredBrowser = $PreferredBrowser
@@ -214,7 +216,7 @@ function Import-RunConfig {
             Set-Variable -Name $property -Scope Script -Value $config.$property
         }
     }
-    foreach ($property in @('RunDefaults', 'RunDefaultsLite', 'RestorePoint', 'ApplyGitConfig', 'ForceGitConfig', 'OfferDevApps', 'OfferBrowserReplacement', 'SetDefaultBrowser', 'RemoveEdgeShortcut', 'DisableEdgeBackground', 'DisableEdgePrompts', 'EnableSandbox', 'EnableWSL', 'RemoveWingetBloat', 'DisableHibernation', 'DisableReservedStorage', 'CleanupPreviousWindowsInstall')) {
+    foreach ($property in @('RunDefaults', 'RunDefaultsLite', 'RestorePoint', 'ApplyGitConfig', 'ForceGitConfig', 'OfferDevApps', 'InstallDevApps', 'OfferBrowserReplacement', 'SetDefaultBrowser', 'RemoveEdgeShortcut', 'DisableEdgeBackground', 'DisableEdgePrompts', 'EnableSandbox', 'EnableWSL', 'RemoveWingetBloat', 'DisableHibernation', 'DisableReservedStorage', 'CleanupPreviousWindowsInstall')) {
         if ($config.PSObject.Properties.Name -contains $property) {
             Set-Variable -Name $property -Scope Script -Value ([bool]$config.$property)
         }
@@ -236,6 +238,7 @@ function Export-RunConfig {
         applyGitConfig = [bool]$ApplyGitConfig
         forceGitConfig = [bool]$ForceGitConfig
         offerDevApps = [bool]$OfferDevApps
+        installDevApps = [bool]$InstallDevApps
         devApps = $DevApps
         offerBrowserReplacement = [bool]$OfferBrowserReplacement
         preferredBrowser = $PreferredBrowser
@@ -1120,8 +1123,14 @@ function Read-DevAppSelection {
         return @($Catalog | Where-Object { $DevApps -contains $_.id -or $DevApps -contains $_.name })
     }
 
+    if ($InstallDevApps) {
+        $defaults = @($Catalog | Where-Object { $_.defaultSelected })
+        Add-ActionLog 'devapps.prompt' 'DevApps' 'Prompt' 'AutoSelected' "InstallDevApps flag set — installing all default-selected apps: $(($defaults | ForEach-Object { $_.id }) -join ', ')"
+        return $defaults
+    }
+
     if (-not (Test-InteractiveHost)) {
-        Add-ActionLog 'devapps.prompt' 'DevApps' 'Prompt' 'Skipped' 'Non-interactive host. Pass -DevApps app ids to install explicitly.'
+        Add-ActionLog 'devapps.prompt' 'DevApps' 'Prompt' 'Skipped' 'Non-interactive host. Pass -DevApps app ids or -InstallDevApps to install explicitly.'
         return @()
     }
 
@@ -1209,7 +1218,7 @@ function Install-NpmDevApp {
 }
 
 function Invoke-DevAppSetup {
-    if (-not $OfferDevApps -and $Categories -notcontains 'DevApps' -and $DevApps.Count -eq 0) { return }
+    if (-not $OfferDevApps -and -not $InstallDevApps -and $Categories -notcontains 'DevApps' -and $DevApps.Count -eq 0) { return }
 
     $catalog = Get-DevAppCatalog
     $selected = @(Read-DevAppSelection -Catalog $catalog)

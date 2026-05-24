@@ -101,11 +101,30 @@
       "npmPackage": "@openai/codex"
     },
     {
+      "id": "claude-code",
+      "name": "Claude Code CLI",
+      "description": "Anthropic Claude Code — agentic AI coding assistant (requires Node.js).",
+      "category": "AI",
+      "defaultSelected": true,
+      "installType": "npm",
+      "npmPackage": "@anthropic-ai/claude-code"
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT Desktop",
+      "description": "OpenAI ChatGPT desktop app for Windows.",
+      "category": "AI",
+      "defaultSelected": true,
+      "installType": "winget",
+      "wingetId": "OpenAI.ChatGPT",
+      "silent": true
+    },
+    {
       "id": "claude",
       "name": "Claude Desktop",
       "description": "Anthropic Claude desktop app.",
       "category": "AI",
-      "defaultSelected": false,
+      "defaultSelected": true,
       "installType": "winget",
       "wingetId": "Anthropic.Claude",
       "silent": true
@@ -175,7 +194,7 @@
       "name": "Google Antigravity",
       "description": "Google Antigravity AI development app (if available via WinGet on this device).",
       "category": "AI",
-      "defaultSelected": false,
+      "defaultSelected": true,
       "installType": "winget",
       "wingetId": "Google.Antigravity",
       "silent": true
