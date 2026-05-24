@@ -4,7 +4,8 @@
     {
       "id": "git",
       "name": "Git",
-      "description": "Git for Windows.",
+      "description": "Git for Windows — version control.",
+      "category": "Core",
       "defaultSelected": true,
       "installType": "winget",
       "wingetId": "Git.Git",
@@ -14,15 +15,27 @@
       "id": "nodejs-lts",
       "name": "Node.js LTS",
       "description": "Node.js and npm LTS runtime.",
+      "category": "Core",
       "defaultSelected": true,
       "installType": "winget",
       "wingetId": "OpenJS.NodeJS.LTS",
       "silent": true
     },
     {
+      "id": "python",
+      "name": "Python 3.13",
+      "description": "Python 3.13 from the Python Software Foundation.",
+      "category": "Core",
+      "defaultSelected": true,
+      "installType": "winget",
+      "wingetId": "Python.Python.3.13",
+      "silent": true
+    },
+    {
       "id": "github-cli",
       "name": "GitHub CLI",
-      "description": "gh command-line tool.",
+      "description": "gh — GitHub command-line tool for PRs, issues, and workflows.",
+      "category": "Core",
       "defaultSelected": true,
       "installType": "winget",
       "wingetId": "GitHub.cli",
@@ -31,34 +44,58 @@
     {
       "id": "vscode",
       "name": "Visual Studio Code",
-      "description": "Microsoft VS Code editor.",
+      "description": "Microsoft VS Code — lightweight, extensible code editor.",
+      "category": "Editors",
       "defaultSelected": true,
       "installType": "winget",
       "wingetId": "Microsoft.VisualStudioCode",
       "silent": true
     },
     {
-      "id": "python",
-      "name": "Python",
-      "description": "Python 3.13 from the Python Software Foundation.",
-      "defaultSelected": true,
-      "installType": "winget",
-      "wingetId": "Python.Python.3.13",
-      "silent": true
-    },
-    {
       "id": "cursor",
       "name": "Cursor",
-      "description": "Cursor AI code editor.",
+      "description": "Cursor — AI-first code editor built on VS Code.",
+      "category": "Editors",
       "defaultSelected": true,
       "installType": "winget",
       "wingetId": "Anysphere.Cursor",
       "silent": true
     },
     {
+      "id": "windows-terminal",
+      "name": "Windows Terminal",
+      "description": "Modern terminal with tabs, GPU rendering, and profiles.",
+      "category": "Terminal",
+      "defaultSelected": true,
+      "installType": "winget",
+      "wingetId": "Microsoft.WindowsTerminal",
+      "silent": true
+    },
+    {
+      "id": "powershell",
+      "name": "PowerShell 7",
+      "description": "Cross-platform PowerShell 7 (runs alongside Windows PowerShell 5.1).",
+      "category": "Terminal",
+      "defaultSelected": true,
+      "installType": "winget",
+      "wingetId": "Microsoft.PowerShell",
+      "silent": true
+    },
+    {
+      "id": "ohmyposh",
+      "name": "Oh My Posh",
+      "description": "Prompt engine for any shell with themes and Git status.",
+      "category": "Terminal",
+      "defaultSelected": false,
+      "installType": "winget",
+      "wingetId": "JanDeLaune.OhMyPosh",
+      "silent": true
+    },
+    {
       "id": "codex-cli",
       "name": "OpenAI Codex CLI",
-      "description": "OpenAI Codex command-line agent installed with npm.",
+      "description": "Codex command-line AI agent (requires Node.js).",
+      "category": "AI",
       "defaultSelected": true,
       "installType": "npm",
       "npmPackage": "@openai/codex"
@@ -67,24 +104,77 @@
       "id": "claude",
       "name": "Claude Desktop",
       "description": "Anthropic Claude desktop app.",
+      "category": "AI",
       "defaultSelected": false,
       "installType": "winget",
       "wingetId": "Anthropic.Claude",
       "silent": true
     },
     {
+      "id": "docker",
+      "name": "Docker Desktop",
+      "description": "Docker Desktop — containerised development environments.",
+      "category": "Infra",
+      "defaultSelected": false,
+      "installType": "winget",
+      "wingetId": "Docker.DockerDesktop",
+      "silent": true
+    },
+    {
+      "id": "azure-cli",
+      "name": "Azure CLI",
+      "description": "az — Microsoft Azure command-line interface.",
+      "category": "Infra",
+      "defaultSelected": false,
+      "installType": "winget",
+      "wingetId": "Microsoft.AzureCLI",
+      "silent": true
+    },
+    {
       "id": "github-desktop",
       "name": "GitHub Desktop",
-      "description": "GitHub Desktop GUI client.",
+      "description": "GitHub Desktop — GUI for Git and GitHub.",
+      "category": "Tools",
       "defaultSelected": false,
       "installType": "winget",
       "wingetId": "GitHub.GitHubDesktop",
       "silent": true
     },
     {
+      "id": "postman",
+      "name": "Postman",
+      "description": "Postman — API design, testing, and documentation.",
+      "category": "Tools",
+      "defaultSelected": false,
+      "installType": "winget",
+      "wingetId": "Postman.Postman",
+      "silent": true
+    },
+    {
+      "id": "rust",
+      "name": "Rust (rustup)",
+      "description": "Rust toolchain installer — rustup, cargo, rustc.",
+      "category": "Languages",
+      "defaultSelected": false,
+      "installType": "winget",
+      "wingetId": "Rustlang.Rustup",
+      "silent": true
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "description": "Go programming language — compiler and standard library.",
+      "category": "Languages",
+      "defaultSelected": false,
+      "installType": "winget",
+      "wingetId": "GoLang.Go",
+      "silent": true
+    },
+    {
       "id": "antigravity",
       "name": "Google Antigravity",
-      "description": "Google Antigravity AI development app, if available through winget on the target machine.",
+      "description": "Google Antigravity AI development app (if available via WinGet on this device).",
+      "category": "AI",
       "defaultSelected": false,
       "installType": "winget",
       "wingetId": "Google.Antigravity",
@@ -93,10 +183,11 @@
     {
       "id": "codex-desktop",
       "name": "OpenAI Codex Desktop",
-      "description": "Codex desktop app. Kept manual until a stable Windows package id is confirmed on the target machine.",
+      "description": "Codex desktop app — kept manual until a stable Windows package ID is confirmed.",
+      "category": "AI",
       "defaultSelected": false,
       "installType": "manual",
-      "manualNote": "Install from the official OpenAI/Codex download channel when available for this account/device."
+      "manualNote": "Install from the official OpenAI/Codex download channel when available."
     }
   ]
 }
