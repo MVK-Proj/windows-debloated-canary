@@ -7,197 +7,283 @@ import {
   Download,
   Github,
   Terminal,
-  Cpu,
+  Settings,
   Lock,
   Paintbrush,
-  MonitorSpeaker,
+  Search,
   Globe,
   Trash2,
-  GitBranch,
-  LayoutGrid,
+  Code2,
+  Sparkles,
+  CheckSquare,
 } from "lucide-react"
 import { CopyButton } from "@/components/copy-button"
 
-const GITHUB = "https://github.com/Mykola-08/windows-debloated-canary"
-const RAW_INSTALLER = "https://raw.githubusercontent.com/Mykola-08/windows-debloated-canary/main/Install.ps1"
+const GITHUB      = "https://github.com/Mykola-08/windows-debloated-canary"
+const RAW_INSTALL = "https://raw.githubusercontent.com/Mykola-08/windows-debloated-canary/main/Install.ps1"
+const ZIP_URL     = "https://github.com/Mykola-08/windows-debloated-canary/archive/refs/heads/main.zip"
 const INSTALL_CMD = "irm https://raw.githubusercontent.com/Mykola-08/windows-debloated-canary/main/Install.ps1 | iex"
+const CLONE_CMD   = "git clone https://github.com/Mykola-08/windows-debloated-canary.git"
+
+// ─── data ────────────────────────────────────────────────────────────────────
+
+const NAV_LINKS = [
+  { label: "Docs",        href: `${GITHUB}/blob/main/README.md` },
+  { label: "Contribute",  href: `${GITHUB}/blob/main/CONTRIBUTING.md` },
+]
+
+const STATS = [
+  { value: "Dry-run first",   note: "JSON plan before any change runs" },
+  { value: "Full rollback",   note: "Reverse from every run report" },
+  { value: "8 feature areas", note: "Privacy · AI · System and more" },
+  { value: "GUI + CLI",       note: "Native WPF window and terminal" },
+]
 
 const PRINCIPLES = [
   {
+    n: "01",
     icon: Eye,
-    title: "Dry-run first",
-    body: "Every run writes a full JSON action plan before changing a single setting. See exactly what will happen — and why — before committing.",
+    title: "Preview before you touch anything",
+    body: "Every run writes a complete JSON action plan — registry keys, services, scheduled tasks — before a single setting changes. Review it, share it, or diff it against a previous run.",
   },
   {
+    n: "02",
     icon: FileJson,
-    title: "Manifest-driven",
-    body: "All actions come from auditable JSON manifests. Registry edits, service changes, scheduled tasks — everything is readable and reviewable.",
+    title: "All actions live in auditable JSON",
+    body: "Nothing is hardcoded in script logic. Every change comes from a manifest you can read, edit, and version-control. No hidden one-liners, no opaque functions.",
   },
   {
+    n: "03",
     icon: RotateCcw,
-    title: "Rollback always",
-    body: "Before-state is captured in every run log. Roll back registry keys, services, and policies automatically from that report.",
+    title: "Roll back with one command",
+    body: "Before-state is captured in every run log. Restore registry values, re-enable services, and reverse browser policies automatically — or read the manual notes for everything else.",
   },
 ]
 
 const FEATURE_AREAS = [
-  { icon: Lock,          label: "Privacy",      note: "Telemetry · Advertising ID · Location · Activity history" },
-  { icon: Cpu,           label: "AI",           note: "Copilot · Recall · Click to Do · Paint / Notepad AI" },
-  { icon: Paintbrush,    label: "Appearance",   note: "Dark mode · Animations · Transparency · Lock screen" },
-  { icon: MonitorSpeaker,label: "System",       note: "Services · Policies · Startup entries" },
-  { icon: LayoutGrid,    label: "Start & Search",note: "Recommendations · Taskbar search · Store suggestions" },
-  { icon: Globe,         label: "Browsers",     note: "Edge tweaks · Background mode · Replacement install" },
-  { icon: Trash2,        label: "Cleanup",      note: "Temp files · DISM component cleanup · Windows.old" },
-  { icon: GitBranch,     label: "Developer",    note: "Git · Node.js · VS Code · Cursor · GitHub CLI" },
+  { icon: Lock,       label: "Privacy",       note: "Telemetry, advertising ID, activity history, location, and diagnostic data policies.",    maturity: "Beta" },
+  { icon: Sparkles,   label: "AI",            note: "Copilot, Recall, Click to Do, and AI toggles in Paint, Notepad, and Edge.",               maturity: "Beta" },
+  { icon: Paintbrush, label: "Appearance",    note: "Dark mode, animations, transparency, lock screen, and Spotlight settings.",               maturity: "Beta" },
+  { icon: Settings,   label: "System",        note: "Safe service and policy adjustments that don't touch protected components.",               maturity: "Beta" },
+  { icon: Search,     label: "Start & Search",note: "Recommendations, taskbar search box, Store suggestions, and Copilot in Search.",          maturity: "Beta" },
+  { icon: Globe,      label: "Browsers",      note: "Edge background mode, startup boost, first-run prompts, and optional browser replacement.", maturity: "Beta" },
+  { icon: Trash2,     label: "Cleanup",       note: "Temp folders and DISM component cleanup are Stable. Storage-reclaim switches are Alpha.",  maturity: "Stable" },
+  { icon: Code2,      label: "Developer",     note: "Opt-in Git, Node.js LTS, VS Code, Cursor, GitHub CLI, and Codex CLI via WinGet.",         maturity: "Alpha" },
 ]
 
-const MATURITY = [
-  { label: "Stable", color: "text-green-400", bg: "bg-green-500/10 border-green-500/20", dot: "bg-green-400" },
-  { label: "Beta",   color: "text-amber-400", bg: "bg-amber-500/10 border-amber-500/20",  dot: "bg-amber-400" },
-  { label: "Alpha",  color: "text-red-400",   bg: "bg-red-500/10 border-red-500/20",      dot: "bg-red-400"   },
+const MATURITY_COLORS: Record<string, string> = {
+  Stable: "text-green-400 bg-green-500/10 border-green-500/20",
+  Beta:   "text-amber-400 bg-amber-500/10 border-amber-500/20",
+  Alpha:  "text-red-400   bg-red-500/10   border-red-500/20",
+}
+
+const GUI_CHECKS = [
+  { label: "Run balanced defaults",   badge: "Stable", on: true  },
+  { label: "Create restore point",    badge: "Stable", on: true  },
+  { label: "Quiet Edge background",   badge: "Beta",   on: true  },
+  { label: "Disable Copilot",         badge: "Beta",   on: false },
+  { label: "Remove WinGet bloat",     badge: "Alpha",  on: false },
 ]
 
-const CLI_SNIPPETS = [
-  { comment: "# Dry-run — writes a JSON plan, zero changes", cmd: `.\\Invoke-WinDeepDebloat.ps1 -RunDefaults -DryRunReport "$env:TEMP\\preview.json"` },
-  { comment: "# Apply balanced defaults with a restore point", cmd: `.\\Invoke-WinDeepDebloat.ps1 -RunDefaults -RestorePoint` },
-  { comment: "# List every feature with its maturity label", cmd: `.\\Invoke-WinDeepDebloat.ps1 -ListStatus` },
-  { comment: "# Roll back from a previous run report", cmd: `.\\Invoke-WinDeepDebloat.ps1 -Rollback "$env:ProgramData\\WinDeepDebloat\\Logs\\run-*.json"` },
+const CLI_CMDS = [
+  {
+    comment: "# Dry-run — full JSON plan, zero changes made",
+    cmd:     '.\\Invoke-WinDeepDebloat.ps1 -RunDefaults -DryRunReport "$env:TEMP\\preview.json"',
+  },
+  {
+    comment: "# Apply balanced defaults with a restore point",
+    cmd:     ".\\Invoke-WinDeepDebloat.ps1 -RunDefaults -RestorePoint",
+  },
+  {
+    comment: "# List every feature with its maturity label",
+    cmd:     ".\\Invoke-WinDeepDebloat.ps1 -ListStatus",
+  },
+  {
+    comment: "# Roll back from a previous apply run",
+    cmd:     '.\\Invoke-WinDeepDebloat.ps1 -Rollback "$env:ProgramData\\WinDeepDebloat\\Logs\\run-*.json"',
+  },
 ]
+
+// ─── page ────────────────────────────────────────────────────────────────────
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-[#0078D4]/20">
+    <div className="min-h-screen bg-black text-white">
 
-      {/* ── NAV ── */}
-      <header className="fixed top-0 inset-x-0 z-50 border-b border-zinc-900 bg-black/80 backdrop-blur-md">
+      {/* ── NAV ──────────────────────────────────────────────────────────── */}
+      <header className="fixed top-0 inset-x-0 z-50 border-b border-zinc-900 bg-black/75 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight">
-            <span className="w-6 h-6 rounded bg-[#0078D4] flex items-center justify-center text-xs font-bold text-white leading-none select-none">
+
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <span className="w-6 h-6 rounded-[5px] bg-[#0078D4] flex items-center justify-center text-[11px] font-black text-white leading-none select-none group-hover:bg-[#106EBE] transition-colors">
               W
             </span>
-            <span className="hidden sm:inline">Windows Debloated Canary</span>
-            <span className="sm:hidden">WDC</span>
+            <span className="text-sm font-semibold tracking-tight hidden sm:block">Windows Debloated Canary</span>
+            <span className="text-sm font-semibold sm:hidden">WDC</span>
           </Link>
 
           <nav className="flex items-center gap-1">
-            <Link
-              href={`${GITHUB}/blob/main/README.md`}
-              className="text-sm text-zinc-400 hover:text-white transition-colors px-3 py-1.5 rounded-md hover:bg-zinc-900"
-            >
-              Docs
-            </Link>
-            <Link
-              href={`${GITHUB}/blob/main/CONTRIBUTING.md`}
-              className="text-sm text-zinc-400 hover:text-white transition-colors px-3 py-1.5 rounded-md hover:bg-zinc-900"
-            >
-              Contribute
-            </Link>
+            {NAV_LINKS.map(({ label, href }) => (
+              <Link
+                key={label}
+                href={href}
+                className="text-sm text-zinc-400 hover:text-white transition-colors px-3 py-1.5 rounded-md hover:bg-white/5 hidden sm:block"
+              >
+                {label}
+              </Link>
+            ))}
             <Link
               href={GITHUB}
-              className="text-sm text-zinc-400 hover:text-white transition-colors px-3 py-1.5 rounded-md hover:bg-zinc-900 flex items-center gap-1.5"
+              className="flex items-center gap-1.5 text-sm text-zinc-400 hover:text-white transition-colors px-3 py-1.5 rounded-md hover:bg-white/5"
             >
               <Github className="w-4 h-4" />
               <span className="hidden sm:inline">GitHub</span>
             </Link>
             <a
-              href={RAW_INSTALLER}
+              href={RAW_INSTALL}
               download="Install.ps1"
-              className="ml-2 text-sm bg-[#0078D4] hover:bg-[#106EBE] active:bg-[#005A9E] text-white px-4 py-1.5 rounded-md font-medium transition-colors flex items-center gap-1.5"
+              className="ml-1 flex items-center gap-1.5 text-sm font-medium bg-[#0078D4] hover:bg-[#106EBE] active:bg-[#005A9E] text-white px-4 py-1.5 rounded-md transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
-              Download
+              <span>Download</span>
             </a>
           </nav>
         </div>
       </header>
 
-      {/* ── HERO ── */}
-      <section className="relative pt-36 pb-28 px-6 overflow-hidden">
-        {/* subtle grid */}
+      {/* ── HERO ─────────────────────────────────────────────────────────── */}
+      <section id="hero" className="relative pt-36 pb-24 px-6 overflow-hidden">
+
+        {/* grid texture */}
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.035]"
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-[0.03]"
           style={{
-            backgroundImage: `linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)`,
-            backgroundSize: "72px 72px",
+            backgroundImage:
+              "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)",
+            backgroundSize: "64px 64px",
           }}
         />
-        {/* blue glow */}
-        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-[#0078D4]/10 blur-[120px]" />
+        {/* top glow */}
+        <div aria-hidden className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full bg-[#0078D4]/8 blur-[140px]" />
 
         <div className="relative max-w-4xl mx-auto">
-          {/* pill badge */}
-          <div className="inline-flex items-center gap-2 mb-8 border border-zinc-800 rounded-full px-3 py-1 bg-zinc-950">
+
+          {/* badge */}
+          <div className="inline-flex items-center gap-2 mb-8 border border-zinc-800 bg-zinc-950 rounded-full pl-2.5 pr-4 py-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-            <span className="text-xs font-mono text-zinc-400">Canary v0.1.1 · Windows 10 / 11</span>
+            <span className="text-xs font-mono text-zinc-500">Canary v0.1.1</span>
+            <span className="w-px h-3 bg-zinc-800" />
+            <span className="text-xs font-mono text-zinc-600">Windows 10 / 11</span>
           </div>
 
-          <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.04] mb-7">
+          {/* headline */}
+          <h1 className="text-[clamp(2.8rem,8vw,5rem)] font-bold tracking-tight leading-[1.04] mb-6">
             Debloat Windows.
             <br />
-            <span className="text-zinc-500">Done right.</span>
+            <span className="text-zinc-500">The right way.</span>
           </h1>
 
-          <p className="text-lg sm:text-xl text-zinc-400 max-w-2xl leading-relaxed mb-10">
-            Manifest-driven, dry-run first, always reversible.{" "}
-            <span className="text-zinc-300">Open-source Windows cleanup</span> with a native GUI,
-            full JSON audit trail, and one-command rollback.
+          {/* sub */}
+          <p className="text-lg sm:text-xl text-zinc-400 max-w-xl leading-relaxed mb-10">
+            See every planned change before it runs. Roll back anything.
+            No hidden one-liners — just{" "}
+            <span className="text-zinc-200 font-medium">open-source JSON manifests</span>{" "}
+            and a native Windows GUI.
           </p>
 
           {/* CTAs */}
           <div className="flex flex-wrap items-center gap-3 mb-12">
             <a
-              href={RAW_INSTALLER}
+              href={RAW_INSTALL}
               download="Install.ps1"
               className="inline-flex items-center gap-2 bg-white text-black hover:bg-zinc-100 active:bg-zinc-200 px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors"
             >
               <Download className="w-4 h-4" />
               Download installer
             </a>
-            <Link
-              href={GITHUB}
+            <a
+              href="#install"
               className="inline-flex items-center gap-2 border border-zinc-800 text-zinc-300 hover:border-zinc-600 hover:text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
             >
+              <Terminal className="w-4 h-4" />
+              One-liner install
+            </a>
+            <Link
+              href={GITHUB}
+              className="inline-flex items-center gap-2 text-zinc-500 hover:text-zinc-300 px-4 py-2.5 text-sm font-medium transition-colors"
+            >
               <Github className="w-4 h-4" />
-              View on GitHub
+              GitHub
             </Link>
           </div>
 
-          {/* terminal */}
-          <div className="rounded-xl border border-zinc-800 bg-zinc-950 overflow-hidden shadow-2xl shadow-black/50">
-            <div className="flex items-center gap-2 px-4 py-3 border-b border-zinc-800/80">
+          {/* terminal hero */}
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-950 overflow-hidden shadow-2xl shadow-black/60">
+            <div className="flex items-center gap-2 px-5 py-3 border-b border-zinc-800/80">
               <div className="flex gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-zinc-700" />
-                <span className="w-3 h-3 rounded-full bg-zinc-700" />
-                <span className="w-3 h-3 rounded-full bg-zinc-700" />
+                {["bg-zinc-700","bg-zinc-700","bg-zinc-700"].map((c,i) => (
+                  <span key={i} className={`w-3 h-3 rounded-full ${c}`} />
+                ))}
               </div>
-              <span className="ml-1 text-xs text-zinc-500 font-mono">PowerShell — Administrator</span>
+              <span className="ml-1.5 text-xs text-zinc-500 font-mono">PowerShell — Administrator</span>
             </div>
-            <div className="flex items-center gap-4 px-5 py-4">
-              <div className="font-mono text-sm text-zinc-300 min-w-0 flex-1 overflow-hidden">
-                <span className="text-zinc-600 select-none">PS C:\&gt; </span>
-                <span className="break-all">{INSTALL_CMD}</span>
-              </div>
+
+            {/* command row */}
+            <div className="flex items-center gap-3 px-5 py-4 border-b border-zinc-800/40">
+              <span className="font-mono text-sm text-zinc-600 select-none shrink-0">PS C:\&gt;</span>
+              <span className="font-mono text-sm text-zinc-200 flex-1 break-all">{INSTALL_CMD}</span>
               <CopyButton text={INSTALL_CMD} />
+            </div>
+
+            {/* simulated output */}
+            <div className="px-5 py-4 font-mono text-xs leading-7 text-zinc-500 space-y-0.5 select-none">
+              <p><span className="text-green-400">[OK]</span>  Windows 11 build 22631 — supported.</p>
+              <p><span className="text-green-400">[OK]</span>  PowerShell 5.1 — OK.</p>
+              <p><span className="text-[#0078D4]">[ &gt; ]</span> Cloning repository (branch: main)…</p>
+              <p><span className="text-green-400">[OK]</span>  Installed to: C:\Users\you\WindowsDebloatedCanary</p>
+              <p><span className="text-green-400">[OK]</span>  Installation verified — all scripts present.</p>
+              <p className="pt-1 text-zinc-600">Launch the GUI now? [Y/n] <span className="animate-pulse">_</span></p>
             </div>
           </div>
 
-          <p className="mt-3 text-xs text-zinc-600">
-            Run in an <strong className="text-zinc-500">elevated</strong> PowerShell window.
-            Always run a dry-run preview before applying changes.
+          <p className="mt-4 text-xs text-zinc-700">
+            Run in an <strong className="text-zinc-600">elevated</strong> PowerShell.
+            Always dry-run before applying — the installer will offer to launch the GUI for you.
           </p>
         </div>
       </section>
 
-      {/* ── PRINCIPLES ── */}
-      <section className="py-20 px-6 border-t border-zinc-900">
+      {/* ── TRUST STRIP ──────────────────────────────────────────────────── */}
+      <div className="border-y border-zinc-900 bg-zinc-950/40">
+        <div className="max-w-5xl mx-auto px-6 py-6 grid grid-cols-2 md:grid-cols-4 gap-6">
+          {STATS.map(({ value, note }) => (
+            <div key={value} className="text-center md:text-left">
+              <p className="text-sm font-semibold text-white mb-0.5">{value}</p>
+              <p className="text-xs text-zinc-600">{note}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── HOW IT WORKS ─────────────────────────────────────────────────── */}
+      <section id="how" className="py-24 px-6 border-b border-zinc-900">
         <div className="max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-zinc-900 border border-zinc-900 rounded-2xl overflow-hidden">
-            {PRINCIPLES.map(({ icon: Icon, title, body }) => (
-              <div key={title} className="bg-zinc-950/50 p-8 hover:bg-zinc-950 transition-colors">
-                <div className="w-9 h-9 rounded-lg bg-[#0078D4]/10 border border-[#0078D4]/20 flex items-center justify-center mb-6">
-                  <Icon className="w-4 h-4 text-[#0078D4]" />
+          <p className="text-xs font-mono uppercase tracking-[0.15em] text-zinc-600 mb-4">How it works</p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-16">Three rules, no exceptions.</h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {PRINCIPLES.map(({ n, icon: Icon, title, body }) => (
+              <div key={n} className="group">
+                <div className="flex items-start gap-4 mb-5">
+                  <span className="text-4xl font-black text-zinc-800 group-hover:text-zinc-700 transition-colors leading-none select-none tabular-nums">
+                    {n}
+                  </span>
+                  <div className="w-9 h-9 rounded-xl bg-[#0078D4]/10 border border-[#0078D4]/20 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#0078D4]/15 transition-colors">
+                    <Icon className="w-4 h-4 text-[#0078D4]" />
+                  </div>
                 </div>
-                <h3 className="font-semibold text-white mb-2.5 text-[15px]">{title}</h3>
+                <h3 className="font-semibold text-white mb-3 leading-snug">{title}</h3>
                 <p className="text-sm text-zinc-500 leading-relaxed">{body}</p>
               </div>
             ))}
@@ -205,29 +291,145 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── FEATURE AREAS ── */}
-      <section className="py-20 px-6">
+      {/* ── GUI + CLI ─────────────────────────────────────────────────────── */}
+      <section id="interface" className="py-24 px-6 border-b border-zinc-900">
         <div className="max-w-5xl mx-auto">
-          <p className="text-xs text-zinc-600 uppercase tracking-[0.15em] font-mono mb-4">
-            Feature areas
-          </p>
-          <h2 className="text-3xl font-bold mb-3">What gets cleaned up</h2>
-          <p className="text-zinc-500 mb-10 max-w-lg">
-            Every area is labeled Stable, Beta, or Alpha — no surprises.
+          <p className="text-xs font-mono uppercase tracking-[0.15em] text-zinc-600 mb-4">Two ways to run it</p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Native GUI. Full CLI. Same engine.</h2>
+          <p className="text-zinc-500 mb-12 max-w-xl">
+            The GUI generates the exact PowerShell command it&apos;ll run and shows it to you before anything happens.
+            Power users can skip straight to the terminal.
           </p>
 
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+            {/* GUI mockup */}
+            <div className="rounded-2xl border border-zinc-800 bg-zinc-950 overflow-hidden">
+              {/* title bar */}
+              <div className="flex items-center gap-2 px-4 py-3 border-b border-zinc-800 bg-zinc-900/60">
+                <div className="flex gap-1.5">
+                  {[0,1,2].map(i => <span key={i} className="w-2.5 h-2.5 rounded-full bg-zinc-700" />)}
+                </div>
+                <span className="ml-2 text-xs text-zinc-400">Windows Debloated Canary</span>
+                <span className="ml-1.5 text-[10px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 px-1.5 py-0.5 rounded">CANARY</span>
+              </div>
+              {/* tabs */}
+              <div className="flex text-xs border-b border-zinc-800 text-zinc-600 select-none">
+                {["Run","Feature Status","Fix Issues","Safety Notes"].map((t,i) => (
+                  <span
+                    key={t}
+                    className={`px-4 py-2.5 ${i===0 ? "text-white border-b-2 border-[#0078D4]" : "hover:text-zinc-400"}`}
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+              {/* body */}
+              <div className="p-5 space-y-3">
+                <div className="flex items-center gap-2 text-[11px]">
+                  <span className="text-zinc-600">Profile</span>
+                  <span className="border border-zinc-700 rounded px-2 py-0.5 text-white font-mono">Balanced ▾</span>
+                </div>
+                <div className="space-y-2">
+                  {GUI_CHECKS.map(({ label, badge, on }) => (
+                    <div key={label} className="flex items-center gap-2.5 text-[11px]">
+                      <span className={`w-3.5 h-3.5 rounded border flex items-center justify-center shrink-0 ${on ? "bg-[#0078D4] border-[#0078D4]" : "border-zinc-600 bg-transparent"}`}>
+                        {on && <CheckSquare className="w-3 h-3 text-white" />}
+                      </span>
+                      <span className={on ? "text-white" : "text-zinc-600"}>{label}</span>
+                      <span className={`ml-auto text-[9px] font-semibold border rounded px-1.5 py-0.5 ${MATURITY_COLORS[badge]}`}>{badge}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-2 rounded-lg bg-black border border-zinc-800/50 p-3 font-mono text-[10px] text-zinc-500 leading-5 break-all">
+                  powershell.exe -File Invoke-WinDeepDebloat.ps1{" "}
+                  -Profile Balanced -RunDefaults -RestorePoint{" "}
+                  -DisableEdgeBackground -DisableEdgePrompts{" "}
+                  -DryRunReport $env:TEMP\wdc-preview.json
+                </div>
+              </div>
+              {/* action bar */}
+              <div className="flex items-center gap-2 px-5 py-3 border-t border-zinc-800 bg-zinc-900/40 select-none">
+                <span className="w-2 h-2 rounded-full bg-green-400 shrink-0" />
+                <span className="text-[10px] text-zinc-600 flex-1 truncate">Ready — run a dry-run preview first.</span>
+                <span className="text-[10px] font-semibold bg-[#0078D4] text-white px-3 py-1.5 rounded shrink-0">▶ Preview dry run</span>
+                <span className="text-[10px] border border-zinc-700 text-zinc-400 px-3 py-1.5 rounded shrink-0">⚡ Apply</span>
+              </div>
+            </div>
+
+            {/* CLI panel */}
+            <div className="rounded-2xl border border-zinc-800 bg-zinc-950 overflow-hidden">
+              <div className="flex items-center gap-2 px-5 py-3 border-b border-zinc-800">
+                <div className="flex gap-1.5">
+                  {[0,1,2].map(i => <span key={i} className="w-2.5 h-2.5 rounded-full bg-zinc-700" />)}
+                </div>
+                <span className="ml-1.5 text-xs text-zinc-500 font-mono">Invoke-WinDeepDebloat.ps1</span>
+              </div>
+              <div className="p-5 space-y-5">
+                {CLI_CMDS.map(({ comment, cmd }) => (
+                  <div key={comment} className="group">
+                    <p className="font-mono text-xs text-zinc-700 mb-1.5">{comment}</p>
+                    <div className="flex items-start gap-3">
+                      <code className="font-mono text-[13px] text-zinc-200 flex-1 leading-relaxed break-all">{cmd}</code>
+                      <CopyButton text={cmd} className="opacity-0 group-hover:opacity-100 transition-opacity shrink-0 mt-0.5" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="px-5 py-4 border-t border-zinc-800 bg-zinc-900/30">
+                <p className="text-xs text-zinc-600">
+                  The GUI shows the generated command in real time. Copy it, modify it, or run it directly in the terminal.{" "}
+                  <Link href={`${GITHUB}/blob/main/README.md`} className="text-zinc-500 hover:text-white underline underline-offset-2 transition-colors">
+                    Full CLI reference →
+                  </Link>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── FEATURES ──────────────────────────────────────────────────────── */}
+      <section id="features" className="py-24 px-6 border-b border-zinc-900">
+        <div className="max-w-5xl mx-auto">
+          <p className="text-xs font-mono uppercase tracking-[0.15em] text-zinc-600 mb-4">Feature areas</p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">What gets cleaned up</h2>
+          <p className="text-zinc-500 mb-4 max-w-xl">
+            Every area is tagged Stable, Beta, or Alpha. Alpha features are opt-in and recommended for disposable VMs first.
+          </p>
+
+          {/* maturity key */}
+          <div className="flex flex-wrap gap-2 mb-10">
+            {[
+              { l: "Stable", c: MATURITY_COLORS.Stable, d: "bg-green-400" },
+              { l: "Beta",   c: MATURITY_COLORS.Beta,   d: "bg-amber-400" },
+              { l: "Alpha",  c: MATURITY_COLORS.Alpha,  d: "bg-red-400"   },
+              { l: "Unreleased", c: "text-zinc-500 bg-zinc-900/50 border-zinc-800", d: "bg-zinc-600" },
+            ].map(({ l, c, d }) => (
+              <span key={l} className={`inline-flex items-center gap-1.5 border rounded-full px-2.5 py-1 text-xs font-semibold ${c}`}>
+                <span className={`w-1.5 h-1.5 rounded-full ${d}`} />
+                {l}
+              </span>
+            ))}
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {FEATURE_AREAS.map(({ icon: Icon, label, note }) => (
+            {FEATURE_AREAS.map(({ icon: Icon, label, note, maturity }) => (
               <div
                 key={label}
-                className="group flex items-start gap-4 border border-zinc-900 rounded-xl p-5 hover:border-zinc-700 hover:bg-zinc-950 transition-all duration-150"
+                className="group flex items-start gap-4 border border-zinc-900 rounded-xl p-5 hover:border-zinc-700 hover:bg-zinc-950 transition-all duration-150 cursor-default"
               >
-                <div className="w-8 h-8 rounded-lg bg-zinc-900 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-zinc-800 transition-colors">
-                  <Icon className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors" />
+                <div className="w-9 h-9 rounded-xl bg-zinc-900 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-zinc-800 transition-colors">
+                  <Icon className="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors" />
                 </div>
-                <div>
-                  <p className="text-sm font-semibold text-white mb-0.5">{label}</p>
-                  <p className="text-xs text-zinc-600 group-hover:text-zinc-500 transition-colors">{note}</p>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1">
+                    <p className="text-sm font-semibold text-white">{label}</p>
+                    <span className={`text-[10px] font-semibold border rounded-full px-1.5 py-0.5 leading-none ${MATURITY_COLORS[maturity]}`}>
+                      {maturity}
+                    </span>
+                  </div>
+                  <p className="text-xs text-zinc-600 group-hover:text-zinc-500 transition-colors leading-relaxed">{note}</p>
                 </div>
               </div>
             ))}
@@ -235,209 +437,157 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── MATURITY LABELS ── */}
-      <section className="py-16 px-6 border-t border-zinc-900">
+      {/* ── INSTALL ───────────────────────────────────────────────────────── */}
+      <section id="install" className="py-24 px-6 border-b border-zinc-900">
         <div className="max-w-5xl mx-auto">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-            <p className="text-xs text-zinc-600 uppercase tracking-[0.15em] font-mono shrink-0">
-              Maturity
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {MATURITY.map(({ label, color, bg, dot }) => (
-                <div
-                  key={label}
-                  className={`inline-flex items-center gap-2 border rounded-full px-3.5 py-1.5 ${bg}`}
-                >
-                  <span className={`w-1.5 h-1.5 rounded-full ${dot}`} />
-                  <span className={`text-xs font-semibold ${color}`}>{label}</span>
-                </div>
-              ))}
-              <div className="inline-flex items-center gap-2 border border-zinc-800 rounded-full px-3.5 py-1.5 bg-zinc-900/30">
-                <span className="w-1.5 h-1.5 rounded-full bg-zinc-600" />
-                <span className="text-xs font-semibold text-zinc-500">Unreleased</span>
-              </div>
-            </div>
-            <p className="text-sm text-zinc-600 sm:ml-auto max-w-sm">
-              Every GUI checkbox and CLI flag carries a maturity badge. Alpha features are opt-in and should be previewed on a VM first.
-            </p>
-          </div>
-        </div>
-      </section>
+          <p className="text-xs font-mono uppercase tracking-[0.15em] text-zinc-600 mb-4">Install</p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Get started in minutes</h2>
+          <p className="text-zinc-500 mb-12 max-w-lg">
+            One elevated PowerShell window is all you need. The installer checks prerequisites,
+            downloads the latest release, verifies the scripts, and can launch the GUI for you.
+          </p>
 
-      {/* ── INSTALL OPTIONS ── */}
-      <section className="py-20 px-6 border-t border-zinc-900">
-        <div className="max-w-5xl mx-auto">
-          <p className="text-xs text-zinc-600 uppercase tracking-[0.15em] font-mono mb-4">Install</p>
-          <h2 className="text-3xl font-bold mb-3">Get started in minutes</h2>
-          <p className="text-zinc-500 mb-12">Three ways in — all pointing at the same open-source scripts.</p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {/* one-liner */}
-            <div className="border border-zinc-800 rounded-2xl p-6 flex flex-col">
-              <div className="flex items-center gap-2 mb-1">
+          {/* primary: one-liner */}
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-950 overflow-hidden mb-4">
+            <div className="flex items-center justify-between px-5 py-3 border-b border-zinc-800">
+              <div className="flex items-center gap-2">
                 <Terminal className="w-4 h-4 text-[#0078D4]" />
                 <span className="text-sm font-semibold">One-liner</span>
-                <span className="ml-auto text-[10px] font-semibold bg-[#0078D4]/10 text-[#0078D4] border border-[#0078D4]/20 px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-semibold bg-[#0078D4]/10 text-[#0078D4] border border-[#0078D4]/20 px-2 py-0.5 rounded-full ml-1">
                   Recommended
                 </span>
               </div>
-              <p className="text-xs text-zinc-600 mb-4 mt-2 leading-relaxed">
-                Open an elevated PowerShell and paste this command. The installer checks prerequisites,
-                downloads the latest release, verifies scripts, and offers to launch the GUI.
-              </p>
-              <div className="bg-black rounded-lg p-3 font-mono text-xs text-zinc-400 break-all mb-3 flex-1 flex items-start">
-                <span className="text-zinc-700 mr-1 shrink-0">PS&gt;</span>
-                {INSTALL_CMD}
-              </div>
-              <CopyButton text={INSTALL_CMD} variant="outline" label="Copy one-liner" className="w-full justify-center" />
+              <span className="text-xs text-zinc-600">Paste into an elevated PowerShell</span>
             </div>
+            <div className="flex items-center gap-4 px-5 py-5">
+              <span className="font-mono text-sm text-zinc-600 select-none shrink-0">PS&gt;</span>
+              <code className="font-mono text-sm text-zinc-200 flex-1 break-all">{INSTALL_CMD}</code>
+              <CopyButton text={INSTALL_CMD} variant="outline" label="Copy" className="shrink-0" />
+            </div>
+          </div>
 
-            {/* direct download */}
-            <div className="border border-zinc-800 rounded-2xl p-6 flex flex-col">
-              <div className="flex items-center gap-2 mb-1">
-                <Download className="w-4 h-4 text-zinc-400" />
+          {/* secondary options */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="border border-zinc-900 rounded-xl p-5">
+              <div className="flex items-center gap-2 mb-3">
+                <Download className="w-4 h-4 text-zinc-500" />
                 <span className="text-sm font-semibold">Direct download</span>
               </div>
-              <p className="text-xs text-zinc-600 mb-4 mt-2 leading-relaxed">
-                Download the installer script directly, inspect it, then run from an elevated PowerShell.
-                No blind execution.
+              <p className="text-xs text-zinc-600 mb-4 leading-relaxed">
+                Download and inspect the installer script before running it. No blind execution.
               </p>
-              <div className="mt-auto space-y-2">
+              <div className="flex gap-2">
                 <a
-                  href={RAW_INSTALLER}
+                  href={RAW_INSTALL}
                   download="Install.ps1"
-                  className="flex items-center justify-center gap-2 text-sm text-zinc-300 border border-zinc-700 rounded-lg px-4 py-2.5 hover:border-zinc-500 hover:text-white transition-colors w-full"
+                  className="flex-1 flex items-center justify-center gap-1.5 text-xs text-zinc-300 border border-zinc-700 rounded-lg px-3 py-2 hover:border-zinc-500 hover:text-white transition-colors"
                 >
-                  <Download className="w-3.5 h-3.5" />
+                  <Download className="w-3 h-3" />
                   Install.ps1
                 </a>
                 <a
-                  href={`${GITHUB}/archive/refs/heads/main.zip`}
-                  className="flex items-center justify-center gap-2 text-sm text-zinc-500 border border-zinc-800 rounded-lg px-4 py-2.5 hover:border-zinc-600 hover:text-zinc-300 transition-colors w-full"
+                  href={ZIP_URL}
+                  className="flex-1 flex items-center justify-center gap-1.5 text-xs text-zinc-500 border border-zinc-800 rounded-lg px-3 py-2 hover:border-zinc-600 hover:text-zinc-300 transition-colors"
                 >
-                  <Download className="w-3.5 h-3.5" />
+                  <Download className="w-3 h-3" />
                   ZIP archive
                 </a>
               </div>
             </div>
 
-            {/* clone */}
-            <div className="border border-zinc-800 rounded-2xl p-6 flex flex-col">
-              <div className="flex items-center gap-2 mb-1">
-                <Github className="w-4 h-4 text-zinc-400" />
+            <div className="border border-zinc-900 rounded-xl p-5">
+              <div className="flex items-center gap-2 mb-3">
+                <Github className="w-4 h-4 text-zinc-500" />
                 <span className="text-sm font-semibold">Clone &amp; run</span>
               </div>
-              <p className="text-xs text-zinc-600 mb-4 mt-2 leading-relaxed">
-                Clone the repository and run the scripts directly. Best for contributors or anyone
-                who wants to inspect everything first.
+              <p className="text-xs text-zinc-600 mb-4 leading-relaxed">
+                Clone the repository and run the scripts directly. Best for contributors.
               </p>
-              <div className="bg-black rounded-lg p-3 font-mono text-xs text-zinc-400 break-all mb-3 flex-1">
-                <span className="text-zinc-700">$</span>{" "}
-                git clone https://github.com/<br />
-                {"    "}Mykola-08/windows-debloated-canary
+              <div className="flex items-center gap-2 bg-black rounded-lg px-3 py-2 border border-zinc-900">
+                <code className="font-mono text-xs text-zinc-400 flex-1 truncate">{CLONE_CMD}</code>
+                <CopyButton text={CLONE_CMD} className="shrink-0" />
               </div>
-              <Link
-                href={GITHUB}
-                className="flex items-center justify-center gap-2 text-sm text-zinc-400 border border-zinc-800 rounded-lg px-4 py-2.5 hover:border-zinc-600 hover:text-white transition-colors w-full"
-              >
-                <Github className="w-3.5 h-3.5" />
-                Open on GitHub
-              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── CLI REFERENCE ── */}
-      <section className="py-20 px-6 border-t border-zinc-900">
+      {/* ── SAFETY ────────────────────────────────────────────────────────── */}
+      <section id="safety" className="py-24 px-6 border-b border-zinc-900">
         <div className="max-w-5xl mx-auto">
-          <p className="text-xs text-zinc-600 uppercase tracking-[0.15em] font-mono mb-4">
-            CLI reference
-          </p>
-          <h2 className="text-3xl font-bold mb-3">For power users</h2>
-          <p className="text-zinc-500 mb-10">
-            The GUI builds and shows you the exact command it will run. You can also drive everything
-            from the terminal.
-          </p>
+          <p className="text-xs font-mono uppercase tracking-[0.15em] text-zinc-600 mb-4">Safety</p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-12">Built to not break your machine.</h2>
 
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-950 overflow-hidden shadow-2xl shadow-black/30">
-            <div className="flex items-center gap-2 px-5 py-3.5 border-b border-zinc-800">
-              <div className="flex gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-zinc-700" />
-                <span className="w-3 h-3 rounded-full bg-zinc-700" />
-                <span className="w-3 h-3 rounded-full bg-zinc-700" />
-              </div>
-              <span className="ml-1 text-xs text-zinc-500 font-mono">Invoke-WinDeepDebloat.ps1</span>
-            </div>
-            <div className="p-6 space-y-6">
-              {CLI_SNIPPETS.map(({ comment, cmd }) => (
-                <div key={comment}>
-                  <p className="font-mono text-xs text-zinc-600 mb-1.5">{comment}</p>
-                  <div className="flex items-start gap-3 group">
-                    <code className="font-mono text-sm text-zinc-200 flex-1 break-all leading-relaxed">{cmd}</code>
-                    <CopyButton text={cmd} className="opacity-0 group-hover:opacity-100 mt-0.5" />
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="border border-amber-900/30 bg-amber-950/8 rounded-2xl p-7">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
+                  <Shield className="w-4 h-4 text-amber-400" />
                 </div>
-              ))}
+                <div>
+                  <p className="text-sm font-semibold text-white">Canary build</p>
+                  <p className="text-xs text-zinc-600">Alpha and Beta features are experimental</p>
+                </div>
+              </div>
+              <ul className="space-y-2.5 text-sm text-zinc-400">
+                {[
+                  "Always run a dry-run preview before applying.",
+                  "Create a System Restore point before any apply run.",
+                  "Test Alpha features on a disposable VM first.",
+                  "The GUI surfaces a confirmation dialog before Apply.",
+                ].map(item => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span className="w-1 h-1 rounded-full bg-amber-500/60 mt-2 shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="border border-zinc-800 rounded-2xl p-7">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-9 h-9 rounded-xl bg-zinc-800 flex items-center justify-center">
+                  <Lock className="w-4 h-4 text-zinc-400" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-white">Always protected</p>
+                  <p className="text-xs text-zinc-600">Hardcoded — no manifest action can touch these</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  "Defender","Firewall","Windows Update","WinGet",
+                  "BITS","Activation","Recovery","Drivers",
+                  "Networking","Audio","Input","Bluetooth","Biometrics","Printing",
+                ].map(item => (
+                  <span
+                    key={item}
+                    className="text-xs text-zinc-500 bg-zinc-900 border border-zinc-800 rounded-md px-2.5 py-1"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── SAFETY ── */}
-      <section className="py-20 px-6 border-t border-zinc-900">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* canary warning */}
-          <div className="border border-amber-900/40 bg-amber-950/10 rounded-2xl p-7">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
-                <Shield className="w-4 h-4 text-amber-400" />
-              </div>
-              <h3 className="font-semibold text-white">This is a canary build</h3>
-            </div>
-            <p className="text-sm text-zinc-400 leading-relaxed">
-              Alpha and Beta features are experimental. Always run a{" "}
-              <strong className="text-white">dry-run preview</strong> before applying. Create a
-              System Restore point before any apply run. Test Alpha features on a{" "}
-              <strong className="text-white">disposable VM</strong> first.
-            </p>
-          </div>
-
-          {/* protected */}
-          <div className="border border-zinc-800 rounded-2xl p-7">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-zinc-800 flex items-center justify-center">
-                <Lock className="w-4 h-4 text-zinc-400" />
-              </div>
-              <h3 className="font-semibold text-white">Always protected</h3>
-            </div>
-            <p className="text-sm text-zinc-500 leading-relaxed">
-              Defender · Firewall · Windows Update · WinGet ·
-              BITS · Activation · Recovery · Drivers ·
-              Networking · Audio · Input · Bluetooth · Biometrics · Printing
-            </p>
-            <p className="text-xs text-zinc-700 mt-3">
-              These components are hardcoded off-limits — no manifest action can touch them.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── FOOTER ── */}
-      <footer className="border-t border-zinc-900 py-14 px-6">
+      {/* ── FOOTER ────────────────────────────────────────────────────────── */}
+      <footer className="py-14 px-6">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div>
-            <div className="flex items-center gap-2.5 mb-2.5">
-              <span className="w-5 h-5 rounded bg-[#0078D4] flex items-center justify-center text-[10px] font-bold text-white leading-none">
+            <div className="flex items-center gap-2.5 mb-2">
+              <span className="w-5 h-5 rounded-[4px] bg-[#0078D4] flex items-center justify-center text-[9px] font-black text-white leading-none">
                 W
               </span>
               <span className="text-sm font-semibold">Windows Debloated Canary</span>
             </div>
-            <p className="text-xs text-zinc-600 leading-relaxed max-w-xs">
+            <p className="text-xs text-zinc-700 max-w-xs leading-relaxed">
               MIT License · Built on{" "}
               <a
                 href="https://github.com/Raphire/Win11Debloat"
-                className="hover:text-zinc-400 transition-colors underline underline-offset-2"
+                className="text-zinc-600 hover:text-zinc-400 underline underline-offset-2 transition-colors"
               >
                 Win11Debloat
               </a>{" "}
@@ -445,17 +595,17 @@ export default function Home() {
             </p>
           </div>
 
-          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-600">
+          <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-600">
             {[
-              { label: "GitHub",      href: GITHUB },
-              { label: "Docs",        href: `${GITHUB}/blob/main/README.md` },
-              { label: "Contributing",href: `${GITHUB}/blob/main/CONTRIBUTING.md` },
-              { label: "Issues",      href: `${GITHUB}/issues` },
-              { label: "Security",    href: `${GITHUB}/blob/main/SECURITY.md` },
-              { label: "License",     href: `${GITHUB}/blob/main/LICENSE` },
-            ].map(({ label, href }) => (
-              <a key={label} href={href} className="hover:text-white transition-colors">
-                {label}
+              { l: "GitHub",       h: GITHUB },
+              { l: "Docs",         h: `${GITHUB}/blob/main/README.md` },
+              { l: "Contributing", h: `${GITHUB}/blob/main/CONTRIBUTING.md` },
+              { l: "Issues",       h: `${GITHUB}/issues` },
+              { l: "Security",     h: `${GITHUB}/blob/main/SECURITY.md` },
+              { l: "License",      h: `${GITHUB}/blob/main/LICENSE` },
+            ].map(({ l, h }) => (
+              <a key={l} href={h} className="hover:text-white transition-colors">
+                {l}
               </a>
             ))}
           </nav>
