@@ -370,7 +370,7 @@ Write-Host ''
 Write-Info 'Apply balanced defaults with a restore point (admin required):'
 Write-Cmd  "& `"$(Join-Path $Path 'Invoke-WinDeepDebloat.ps1')`" -RunDefaults -RestorePoint"
 Write-Host ''
-Write-Info 'Install developer tools (Git, Node.js, VS Code, Cursor …):'
+Write-Info 'Install developer tools (Git, Node.js, VS Code, Cursor, Claude, ChatGPT, Codex …):'
 Write-Cmd  "& `"$(Join-Path $Path 'Invoke-WinDeepDebloat.ps1')`" -InstallDevApps"
 Write-Host ''
 Write-Info 'List all feature maturity labels:'
