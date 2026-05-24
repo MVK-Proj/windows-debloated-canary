@@ -39,6 +39,7 @@ const NAV_LINKS = [
   { label: "Features", href: "#features" },
   { label: "Install",  href: "#install"  },
   { label: "Dev Tools",href: "#devtools" },
+  { label: "Setup",    href: "/setup"    },
   { label: "Docs",     href: `${GITHUB}/blob/main/README.md` },
 ]
 
@@ -231,6 +232,13 @@ export default function Home() {
               <Download className="w-4 h-4" />
               Download installer
             </a>
+            <Link
+              href="/setup"
+              className="inline-flex items-center gap-2 border border-[#0078D4]/50 text-[#0078D4] hover:border-[#0078D4] hover:bg-[#0078D4]/8 px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
+            >
+              <Settings className="w-4 h-4" />
+              Build your command
+            </Link>
             <a
               href="#install"
               className="inline-flex items-center gap-2 border border-zinc-800 text-zinc-300 hover:border-zinc-600 hover:text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
