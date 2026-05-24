@@ -71,6 +71,8 @@ $ErrorActionPreference = 'Stop'
 $script:Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $script:IsDryRun = [bool]$DryRunReport
 $script:LoadedHiveName = $null
+$script:BypassApprovals = @{}
+$script:ProtectedGroups = @()
 $script:Report = [ordered]@{
     Tool = 'WinDeepDebloat'
     Version = '0.1.0'
@@ -648,8 +650,17 @@ function Set-ServiceStartupSafe {
     )
 
     if ($ProtectedServices -contains $Name) {
-        Add-ActionLog $ActionId $Category 'Service' 'ProtectedSkip' $Name
-        return
+        $group = Get-ServiceProtectedGroup -ServiceName $Name
+        if ($group -and [bool]$group.bypassable) {
+            $bypass = Invoke-ProtectedBypassPrompt -GroupId ([string]$group.id) -GroupLabel ([string]$group.label) -Consequences ([string]$group.consequences)
+            if (-not $bypass) {
+                Add-ActionLog $ActionId $Category 'Service' 'ProtectedSkip' $Name
+                return
+            }
+        } else {
+            Add-ActionLog $ActionId $Category 'Service' 'ProtectedSkip' $Name
+            return
+        }
     }
 
     $service = Get-Service -Name $Name -ErrorAction SilentlyContinue
@@ -775,8 +786,17 @@ function Test-ProtectedAppPattern {
 function Remove-AppxPatternSafe {
     param([string]$Pattern, [string[]]$ProtectedPatterns)
     if (Test-ProtectedAppPattern -Pattern $Pattern -ProtectedPatterns $ProtectedPatterns) {
-        Add-ActionLog 'apps.remove-appx' 'Apps' 'AppxRemove' 'ProtectedSkip' $Pattern
-        return
+        $group = Get-AppxProtectedGroup -Pattern $Pattern
+        if ($group -and [bool]$group.bypassable) {
+            $bypass = Invoke-ProtectedBypassPrompt -GroupId ([string]$group.id) -GroupLabel ([string]$group.label) -Consequences ([string]$group.consequences)
+            if (-not $bypass) {
+                Add-ActionLog 'apps.remove-appx' 'Apps' 'AppxRemove' 'ProtectedSkip' $Pattern
+                return
+            }
+        } else {
+            Add-ActionLog 'apps.remove-appx' 'Apps' 'AppxRemove' 'ProtectedSkip' $Pattern
+            return
+        }
     }
 
     if ($script:IsDryRun) {
@@ -981,6 +1001,116 @@ function Get-DevAppCatalog {
 
 function Test-InteractiveHost {
     return ($Host.Name -notmatch 'ServerRemoteHost' -and $Host.UI -and $Host.UI.RawUI)
+}
+
+function Initialize-ProtectedGroups {
+    param([object]$Config)
+    if ($Config.PSObject.Properties.Name -contains 'groups') {
+        $script:ProtectedGroups = @(Convert-ToArray $Config.groups)
+    }
+}
+
+function Get-ServiceProtectedGroup {
+    param([string]$ServiceName)
+    foreach ($group in $script:ProtectedGroups) {
+        if ((Convert-ToArray $group.services) -contains $ServiceName) { return $group }
+    }
+    return $null
+}
+
+function Get-AppxProtectedGroup {
+    param([string]$Pattern)
+    foreach ($group in $script:ProtectedGroups) {
+        foreach ($p in (Convert-ToArray $group.appxPatterns)) {
+            if ($Pattern -like $p -or $p -like $Pattern) { return $group }
+        }
+    }
+    return $null
+}
+
+function Format-BypassWarningLines {
+    param([string]$Text, [int]$Width = 62)
+    $words = $Text -split '\s+'
+    $lines = New-Object System.Collections.Generic.List[string]
+    $current = ''
+    foreach ($word in $words) {
+        if ($current -eq '') {
+            $current = $word
+        } elseif (($current + ' ' + $word).Length -le $Width) {
+            $current += ' ' + $word
+        } else {
+            $lines.Add($current) | Out-Null
+            $current = $word
+        }
+    }
+    if ($current) { $lines.Add($current) | Out-Null }
+    return @($lines)
+}
+
+function Invoke-ProtectedBypassPrompt {
+    param(
+        [string]$GroupId,
+        [string]$GroupLabel,
+        [string]$Consequences
+    )
+
+    if ($script:BypassApprovals.ContainsKey($GroupId)) {
+        return $script:BypassApprovals[$GroupId]
+    }
+
+    if ($script:IsDryRun) {
+        Add-ActionLog "protection.bypass.$GroupId" 'Safety' 'ProtectionBypass' 'WouldPrompt' "DryRun: '$GroupLabel' bypass would require explicit YES + 5-second wait"
+        $script:BypassApprovals[$GroupId] = $false
+        return $false
+    }
+
+    if (-not (Test-InteractiveHost)) {
+        Add-ActionLog "protection.bypass.$GroupId" 'Safety' 'ProtectionBypass' 'NonInteractive' "Cannot bypass '$GroupLabel' — bypass requires an interactive console session"
+        $script:BypassApprovals[$GroupId] = $false
+        return $false
+    }
+
+    $w = 70
+    $border = '+' + ('-' * ($w - 2)) + '+'
+    $fmt = "| {0,-$($w - 4)} |"
+
+    Write-Host ''
+    Write-Host $border -ForegroundColor Red
+    Write-Host ($fmt -f '!! PROTECTED COMPONENT — BYPASS CONFIRMATION REQUIRED !!') -ForegroundColor Red
+    Write-Host $border -ForegroundColor Red
+    Write-Host ($fmt -f "  Group : $GroupLabel") -ForegroundColor Yellow
+    Write-Host $border -ForegroundColor Red
+    Write-Host ($fmt -f '  CONSEQUENCES OF BYPASSING THIS PROTECTION:') -ForegroundColor Red
+    Write-Host ($fmt -f '') -ForegroundColor Red
+    foreach ($line in (Format-BypassWarningLines -Text $Consequences -Width ($w - 6))) {
+        Write-Host ($fmt -f "  $line") -ForegroundColor Yellow
+    }
+    Write-Host ($fmt -f '') -ForegroundColor Red
+    Write-Host $border -ForegroundColor Red
+    Write-Host ''
+    Write-Host '  Read the consequences above carefully before continuing.' -ForegroundColor Yellow
+    Write-Host ''
+
+    for ($i = 5; $i -ge 1; $i--) {
+        Write-Host "  Waiting $i second$(if ($i -ne 1) { 's' })..." -ForegroundColor DarkYellow
+        Start-Sleep 1
+    }
+    Write-Host ''
+
+    $answer = Read-Host "  Type YES (exactly, case-sensitive) to bypass '$GroupLabel' protection, or press Enter to keep it protected"
+    $approved = ($answer -ceq 'YES')
+
+    if ($approved) {
+        Write-Host "  >> Bypass APPROVED for '$GroupLabel'. Changes will be applied." -ForegroundColor Yellow
+        Add-ActionLog "protection.bypass.$GroupId" 'Safety' 'ProtectionBypass' 'Approved' "$GroupLabel — user confirmed YES after mandatory wait"
+    } else {
+        Write-Host "  >> Bypass declined. '$GroupLabel' remains protected — skipping." -ForegroundColor Green
+        Add-ActionLog "protection.bypass.$GroupId" 'Safety' 'ProtectionBypass' 'Declined' "$GroupLabel — user did not confirm"
+    }
+    Write-Host ''
+
+    $script:BypassApprovals[$GroupId] = $approved
+    return $approved
 }
 
 function Read-DevAppSelection {
@@ -1479,6 +1609,7 @@ try {
     }
 
     $protected = Import-JsonFile -Path (Join-Path $script:Root 'config/protected-components.json')
+    Initialize-ProtectedGroups -Config $protected
 
     $needsAdmin = -not $script:IsDryRun
     if ($needsAdmin -and -not (Test-IsAdmin)) {

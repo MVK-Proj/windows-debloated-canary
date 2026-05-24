@@ -32,6 +32,122 @@
     "DsmSvc",
     "DeviceInstall",
     "bthserv",
-    "Spooler"
+    "Spooler",
+    "WbioSrvc",
+    "hidserv"
+  ],
+  "groups": [
+    {
+      "id": "defender",
+      "label": "Windows Defender",
+      "bypassable": true,
+      "services": ["WinDefend", "SecurityHealthService"],
+      "appxPatterns": ["Microsoft.SecHealthUI"],
+      "consequences": "Your PC will have NO real-time malware protection. Any malware or ransomware can run undetected and unblocked. Microsoft does not support running Windows without Defender. This change may be silently reversed by a future Windows Update."
+    },
+    {
+      "id": "firewall",
+      "label": "Windows Firewall",
+      "bypassable": true,
+      "services": ["mpssvc"],
+      "appxPatterns": [],
+      "consequences": "All inbound and outbound network traffic will be unfiltered. Any network-accessible malware, ransomware, or remote attacker can connect directly to every open port on your PC. A third-party firewall must be installed and active BEFORE disabling the Windows Firewall."
+    },
+    {
+      "id": "windowsupdate",
+      "label": "Windows Update",
+      "bypassable": true,
+      "services": ["wuauserv"],
+      "appxPatterns": [],
+      "consequences": "Your PC will stop receiving security patches, bug fixes, and driver updates. Known exploitable vulnerabilities will remain unpatched indefinitely. Microsoft Store app updates and some Windows feature upgrades will also stop."
+    },
+    {
+      "id": "winget",
+      "label": "WinGet / App Installer",
+      "bypassable": true,
+      "services": [],
+      "appxPatterns": ["Microsoft.DesktopAppInstaller"],
+      "consequences": "WinGet and Desktop App Installer will be removed. You will be unable to install, update, or manage any packages from the command line until the App Installer is reinstalled from the Microsoft Store."
+    },
+    {
+      "id": "bits",
+      "label": "Background Intelligent Transfer Service (BITS)",
+      "bypassable": true,
+      "services": ["BITS"],
+      "appxPatterns": [],
+      "consequences": "Windows Update, Microsoft Store, and many system components rely on BITS for background downloads. Disabling BITS will break Windows Update delivery, prevent many app installations, and may block system repairs and update rollbacks."
+    },
+    {
+      "id": "activation",
+      "label": "Windows Activation",
+      "bypassable": true,
+      "services": ["LicenseManager", "sppsvc"],
+      "appxPatterns": [],
+      "consequences": "Windows will be unable to validate or renew its activation license. After the grace period your device may enter a non-genuine state: personalisation features are blocked, a persistent watermark appears, and some enterprise features stop working."
+    },
+    {
+      "id": "recovery",
+      "label": "Windows Recovery / Trusted Installer",
+      "bypassable": true,
+      "services": ["TrustedInstaller"],
+      "appxPatterns": [],
+      "consequences": "The Windows Modules Installer protects the integrity of installed Windows components. Disabling it can prevent Windows Update, feature installs, and system repair tools from completing successfully, and may leave the OS in an unrecoverable state requiring a full reinstall."
+    },
+    {
+      "id": "drivers",
+      "label": "Driver / Device Management",
+      "bypassable": true,
+      "services": ["PlugPlay", "DsmSvc", "DeviceInstall"],
+      "appxPatterns": [],
+      "consequences": "Windows will be unable to detect, install, or update hardware drivers. Newly connected devices (USB drives, peripherals, monitors) will not be recognised. Existing devices may stop working after reconnection or a reboot."
+    },
+    {
+      "id": "networking",
+      "label": "Networking Stack",
+      "bypassable": true,
+      "services": ["RpcSs", "Dnscache", "Dhcp", "NlaSvc", "Netman"],
+      "appxPatterns": [],
+      "consequences": "Core network services will be disabled. DNS resolution, DHCP address assignment, and general network connectivity will fail. You will lose internet access and access to all local network resources. Disabling RpcSs also breaks many unrelated Windows subsystems that rely on RPC."
+    },
+    {
+      "id": "audio",
+      "label": "Audio",
+      "bypassable": true,
+      "services": ["AudioSrv", "Audiosrv"],
+      "appxPatterns": [],
+      "consequences": "All system audio will stop. No sound will play from speakers, headphones, or any audio output device. Microphone and audio input capture will also stop working."
+    },
+    {
+      "id": "input",
+      "label": "Input Devices (HID)",
+      "bypassable": true,
+      "services": ["hidserv"],
+      "appxPatterns": [],
+      "consequences": "Human Interface Device support will be disabled. USB keyboards, mice, gamepads, and other HID-class input devices may stop responding, potentially leaving you unable to control your PC without a PS/2 keyboard or remote access."
+    },
+    {
+      "id": "bluetooth",
+      "label": "Bluetooth",
+      "bypassable": true,
+      "services": ["bthserv"],
+      "appxPatterns": [],
+      "consequences": "All Bluetooth functionality will be disabled. Bluetooth keyboards, mice, headphones, speakers, and other paired devices will disconnect and cannot be used until the service is re-enabled and the devices are re-paired."
+    },
+    {
+      "id": "biometrics",
+      "label": "Windows Biometrics (Windows Hello)",
+      "bypassable": true,
+      "services": ["WbioSrvc"],
+      "appxPatterns": [],
+      "consequences": "Windows Hello fingerprint and facial recognition sign-in will be disabled. You will be required to use a PIN, password, or security key. Biometric authentication for third-party apps and websites will also stop working."
+    },
+    {
+      "id": "printing",
+      "label": "Printing (Print Spooler)",
+      "bypassable": true,
+      "services": ["Spooler"],
+      "appxPatterns": [],
+      "consequences": "The Print Spooler service will be disabled. You will be unable to print to any local or network printer. Pending print jobs will be lost. Fax functionality will also be unavailable."
+    }
   ]
 }
