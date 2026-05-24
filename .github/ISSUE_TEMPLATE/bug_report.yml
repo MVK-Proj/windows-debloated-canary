@@ -1,0 +1,82 @@
+name: Bug report
+description: Something broke or behaved unexpectedly
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. The more detail you include, the faster we can reproduce and fix it.
+
+        **Before filing:** run a dry-run preview first (`-DryRunReport`) and include the JSON output if relevant.
+
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Interface used
+      options:
+        - GUI (Start-WindowsDebloatedCanary.ps1 / .bat)
+        - CLI (Invoke-WinDeepDebloat.ps1)
+        - Installer (Install.ps1)
+        - Other / unsure
+    validations:
+      required: true
+
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows version and build
+      description: Run `winver` and paste the result (e.g. "Windows 11 Version 23H2 Build 22631")
+      placeholder: "Windows 11 Version 23H2 Build 22631"
+    validations:
+      required: true
+
+  - type: input
+    id: ps-version
+    attributes:
+      label: PowerShell version
+      description: Run `$PSVersionTable.PSVersion` and paste the result
+      placeholder: "5.1.22621.4111"
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Command or GUI option used
+      description: Paste the exact CLI command, or describe which GUI option you selected
+      placeholder: |
+        .\Invoke-WinDeepDebloat.ps1 -RunDefaults -DryRunReport "$env:TEMP\preview.json"
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What actually happened
+      description: Include any error messages, stack traces, or unexpected output
+    validations:
+      required: true
+
+  - type: textarea
+    id: dry-run-report
+    attributes:
+      label: Dry-run JSON report (optional but very helpful)
+      description: |
+        If you ran with `-DryRunReport`, paste the relevant section from the JSON file here.
+        Default path: `$env:TEMP\wdc-preview.json` or `$env:ProgramData\WinDeepDebloat\Logs\`
+      render: json
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I ran a dry-run preview before applying
+        - label: I searched existing issues before filing this one

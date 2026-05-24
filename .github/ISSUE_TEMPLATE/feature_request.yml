@@ -1,0 +1,76 @@
+name: Feature request
+description: Suggest a new debloat action, GUI improvement, or CLI option
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        New features start at **Alpha** in this canary project. If you have a specific Windows setting, service, or scheduled task in mind, the more detail you include, the easier it is to add safely.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Feature area
+      options:
+        - Apps (AppX / WinGet removal)
+        - Privacy (telemetry, advertising, activity)
+        - AI (Copilot, Recall, Click to Do)
+        - System (services, policies)
+        - WindowsUpdate (update behavior)
+        - Appearance (theme, animations)
+        - StartSearch (Start menu, search)
+        - Taskbar
+        - FileExplorer
+        - Multitasking (Snap, Alt+Tab)
+        - Browsers (Edge tweaks, replacement)
+        - Cleanup (temp, component, storage)
+        - Startup (run key entries)
+        - Fix Issues tab (one-click Windows fix)
+        - GUI improvement
+        - CLI improvement
+        - Developer apps
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What should this feature do?
+      description: Describe the Windows setting, service, or behavior this would change. Be specific — include registry paths, service names, or policy keys if you know them.
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is this useful?
+      description: What problem does it solve? What kind of machine or user would benefit?
+    validations:
+      required: true
+
+  - type: textarea
+    id: rollback
+    attributes:
+      label: Is this reversible?
+      description: Can the original state be restored? How? (e.g. re-enabling a service, restoring a registry key)
+
+  - type: dropdown
+    id: suggested-maturity
+    attributes:
+      label: Suggested starting maturity
+      description: Be conservative — it is easy to promote a feature, hard to demote it.
+      options:
+        - Alpha (experimental, test on disposable machines only)
+        - Beta (working but varies by Windows build)
+        - Stable (consistent across all supported builds)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I have checked that this is not already covered by an existing feature or upstream Win11Debloat
+        - label: This feature would not touch protected components (Defender, Firewall, WinGet, audio, networking, drivers)
